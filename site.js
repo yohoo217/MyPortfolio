@@ -1,0 +1,124 @@
+const ROOT = new URL('./', document.currentScript.src);
+const email = 'jchen823@asu.edu';
+const github = 'https://github.com/yohoo217';
+const linkedin = 'https://www.linkedin.com/in/jyun-yan-chen-3a746422b/';
+
+const projects = {
+  ads: {
+    number: '01', category: 'Advertising operations', title: 'Ad-Creation Automation',
+    summary: 'A guided workflow for validation, image uploads, and batch creation across seven advertising formats.',
+    contribution: 'Built with Flask, Playwright, and MongoDB. Reduced related manual QA effort by 40%.',
+    detail: 'Seven ad formats', visual: 'AD / 07', tone: 'orange',
+    url: 'https://github.com/yohoo217/ad-automation-scripts', linkText: 'View repository'
+  },
+  desk: {
+    number: '02', category: 'Computer vision', title: 'DeskGuard',
+    summary: 'A local computer vision demo that captures positive, negative, and hard-negative examples.',
+    contribution: 'Built temporal decision logic and verified it with unit tests.',
+    detail: 'Observation → decision', visual: 'CV / 02', tone: 'blue'
+  },
+  game: {
+    number: '03', category: 'Applied machine learning', title: 'AI Game Agent',
+    summary: 'A Python and PyTorch agent exploring when to move across falling platforms in an arcade game.',
+    contribution: 'Explores observations, actions, and measured changes in behavior.',
+    detail: 'Observe / act / learn', visual: 'ML / 03', tone: 'blue'
+  },
+  maker: {
+    number: '04', category: 'Product engineering', title: 'DevilMaker',
+    summary: 'A discussion board for maker ideas with anonymous posting, image uploads, and STL previews.',
+    contribution: 'Built with Nuxt, Vue, TypeScript, and SQLite.',
+    detail: 'Ideas into objects', visual: 'DM / 04', tone: 'ink',
+    url: 'https://github.com/yohoo217/DevilMaker', linkText: 'View repository'
+  },
+  quest: {
+    number: '05', category: 'Connected devices', title: 'Quest 3 IoT Control',
+    summary: 'A pinch gesture on Quest 3 toggles a physical relay and LED over MQTT.',
+    contribution: 'The mixed reality view includes a digital twin of the device.',
+    detail: 'Gesture → MQTT → device', visual: 'XR / 05', tone: 'green'
+  },
+  ptt: {
+    number: '06', category: 'Data workflow', title: 'PTT Scraper & Analysis',
+    summary: 'Python scrapers collect posts and comments via API, analyze them, and export structured data.',
+    contribution: 'Review-ready output in Google Sheets.',
+    detail: 'Collect / analyze / export', visual: 'DATA / 06', tone: 'ink'
+  },
+  fab: {
+    number: '07', category: 'Equipment monitoring · In progress', title: 'FabGuard',
+    summary: 'A semiconductor equipment monitoring prototype for the QNX Global Hackathon.',
+    contribution: 'Work in progress: Python simulation, FastAPI telemetry, anomaly alerts, and a monitoring dashboard.',
+    detail: 'Prototype in progress', visual: 'FG / 07', tone: 'green'
+  }
+};
+
+const editions = {
+  home: {
+    label: 'Selected work', title: 'Engineering ideas into useful systems.',
+    intro: 'I’m Jyun-Yan Chen, an AI graduate student at Arizona State University and a former Technical Solutions Engineer at Aotter. I build software, automation, and applied AI around real workflows.',
+    workIntro: 'A selection of work across advertising technology, AI, and connected systems.',
+    art: 'Build.<br>Test.<br>Make useful.', feature: 'ads', order: ['ads', 'desk', 'maker', 'fab'],
+    experienceIntro: 'Three and a half years translating product needs into tools, integrations, and reliable operations.'
+  },
+  adtech: {
+    label: 'Advertising technology', title: 'Making digital advertising work better.',
+    intro: 'I build the tools behind advertising workflows: creative operations, validation, publisher integrations, and the fixes that make production work smoother.',
+    workIntro: 'Advertising operations first, with supporting work in data and product engineering.',
+    art: 'Ideas<br>meet<br>delivery.', feature: 'ads', order: ['ads', 'ptt', 'maker', 'desk'],
+    experienceIntro: 'At Aotter, I worked where advertising products, engineering, and publisher needs meet.'
+  },
+  ai: {
+    label: 'AI & machine learning', title: 'From an idea to observable behavior.',
+    intro: 'I’m studying AI at Arizona State University and building practical projects that make model behavior visible, testable, and useful.',
+    workIntro: 'Applied projects that connect models with evaluation, software, and real use.',
+    art: 'Observe.<br>Learn.<br>Verify.', feature: 'desk', order: ['desk', 'game', 'fab', 'ads'],
+    experienceIntro: 'My production software background shapes how I build and test AI systems.'
+  },
+  systems: {
+    label: 'Systems & semiconductor', title: 'Software for the physical world.',
+    intro: 'I’m exploring equipment monitoring and AI infrastructure through prototypes, connected devices, and a background in automation and cross-platform integration.',
+    workIntro: 'Monitoring, device interaction, and the software that connects operational systems.',
+    art: 'Signal.<br>System.<br>Response.', feature: 'fab', order: ['fab', 'quest', 'ads', 'desk'],
+    experienceIntro: 'I bring experience in debugging Web, iOS, and Android integrations for publisher partners.'
+  },
+  software: {
+    label: 'Software engineering', title: 'Practical software, built end to end.',
+    intro: 'I turn messy workflows into usable products and reliable integrations, from browser automation and APIs to full-stack applications.',
+    workIntro: 'Products and internal tools built around clear workflows and maintainable behavior.',
+    art: 'Define.<br>Build.<br>Ship.', feature: 'maker', order: ['maker', 'ads', 'ptt', 'quest'],
+    experienceIntro: 'I’ve delivered internal tools and supported production integrations across platforms.'
+  }
+};
+
+const route = location.pathname.split('/').filter(Boolean).at(-1);
+const editionKey = Object.hasOwn(editions, route) ? route : 'home';
+const edition = editions[editionKey];
+document.documentElement.dataset.edition = editionKey;
+document.title = `${edition.label} — Jyun-Yan Chen`;
+
+const routeLink = key => key === 'home' ? ROOT.href : new URL(`${key}/`, ROOT).href;
+const external = (url, text, className = '') => `<a class="${className}" href="${url}" target="_blank" rel="noopener noreferrer">${text}<span aria-hidden="true">↗</span></a>`;
+
+function projectMarkup(id, index) {
+  const p = projects[id];
+  return `<article class="project ${index === 0 ? 'project-feature' : ''}">
+    <div class="project-visual tone-${p.tone}" aria-hidden="true"><span class="visual-index">${p.number} / JY</span><span class="visual-word">${p.visual}</span><span class="visual-detail">${p.detail}</span></div>
+    <div class="project-copy"><span class="project-category">${p.category}</span><h3>${p.title}</h3><p>${p.summary}</p><p class="project-contribution">${p.contribution}</p>${p.url ? external(p.url, p.linkText, 'text-link') : ''}</div>
+  </article>`;
+}
+
+document.querySelector('#app').innerHTML = `
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="shell header-inner">
+    <a class="brand" href="${routeLink('home')}" aria-label="Jyun-Yan Chen, home">JY<span class="brand-dot">.</span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="mailto:${email}">Contact</a></nav>
+  </div></header>
+  <main id="main">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy"><p class="edition-label">${edition.label} <span>— Jyun-Yan Chen</span></p><h1 id="hero-title">${edition.title}</h1><p class="hero-intro">${edition.intro}</p><a class="button" href="#work">Explore work <span aria-hidden="true">↗</span></a></div>
+      <div class="hero-art" aria-hidden="true"><div class="art-rule"></div><span class="art-word">${edition.art}</span><span class="art-caption">JY / Selected work</span></div>
+    </section>
+    <div class="edition-bar"><div class="shell edition-inner"><span>Explore by focus</span><nav aria-label="Portfolio editions">${Object.entries(editions).map(([key, e]) => `<a href="${routeLink(key)}" ${key === editionKey ? 'aria-current="page"' : ''}>${e.label}</a>`).join('')}</nav></div></div>
+    <section class="section shell" id="work" aria-labelledby="work-title"><div class="section-intro"><span class="section-number">01 / Work</span><div><h2 id="work-title">Selected work<span class="period">.</span></h2><p>${edition.workIntro}</p></div></div><div class="project-list">${edition.order.map(projectMarkup).join('')}</div></section>
+    <section class="experience-section" id="experience" aria-labelledby="experience-title"><div class="shell"><div class="section-intro"><span class="section-number">02 / Experience</span><div><h2 id="experience-title">Built in production<span class="period">.</span></h2><p>${edition.experienceIntro}</p></div></div><div class="experience-row"><span class="experience-date">2023 — 2026<br>Taipei, Taiwan</span><div><h3>Technical Solutions Engineer <span>at Aotter Inc.</span></h3><p>Built an operations platform MVP in eight weeks, reducing power-user effort by 50%. Automated workflows for seven advertising formats, reducing related manual QA by 40%. Diagnosed SDK integration issues for more than 20 publisher partners across Web, iOS, and Android.</p></div></div><div class="experience-row"><span class="experience-date">2021 — 2022<br>Taipei, Taiwan</span><div><h3>Bilingual STEM Curriculum Designer & Instructor <span>at Gymboree Education</span></h3><p>Designed and delivered more than ten bilingual STEM courses per week for young learners.</p></div></div></div></section>
+    <section class="section shell about-section" id="about" aria-labelledby="about-title"><div class="section-intro"><span class="section-number">03 / About</span><div><h2 id="about-title">Curious by nature.<br>Practical by training.</h2></div></div><div class="about-columns"><p>I’m pursuing an M.S. in Artificial Intelligence at Arizona State University. My work connects software implementation with the people and systems using it.</p><div><h3>Education</h3><p>Arizona State University<br>M.S. Artificial Intelligence · Expected May 2028</p><p>Tzu Chi University<br>B.Ed. Child Development and Family Studies · 2017</p><h3>Working languages</h3><p>English and Mandarin</p></div></div></section>
+    <section class="contact-section" id="contact"><div class="shell contact-inner"><span class="section-number">04 / Contact</span><div><h2>Let’s make something useful.</h2><a href="mailto:${email}" class="contact-email">${email} <span aria-hidden="true">↗</span></a><div class="socials">${external(github, 'GitHub')}${external(linkedin, 'LinkedIn')}</div></div></div></section>
+  </main><footer class="shell footer"><span>© ${new Date().getFullYear()} Jyun-Yan Chen</span><a href="#main">Back to top ↑</a></footer>`;
