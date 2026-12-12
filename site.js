@@ -129,13 +129,13 @@ document.querySelector('#app').innerHTML = `
     <section class="section shell about-section" id="about" aria-labelledby="about-title"><div class="section-intro"><span class="section-number">03 / About</span><div><h2 id="about-title">Curious by nature.<br>Practical by training.</h2></div></div><div class="about-columns"><p>I’m pursuing an M.S. in Artificial Intelligence at Arizona State University. My work connects software implementation with the people and systems using it.</p><div><h3>Education</h3><p>Arizona State University<br>M.S. Artificial Intelligence · Expected May 2028</p><p>Tzu Chi University<br>B.Ed. Child Development and Family Studies · 2017</p><h3>Working languages</h3><p>English and Mandarin</p></div></div></section>
     <section class="contact-section" id="contact"><div class="shell contact-inner"><span class="section-number">04 / Contact</span><div><h2>Let’s make something useful.</h2><a href="mailto:${email}" class="contact-email">${email} <span aria-hidden="true">↗</span></a><div class="socials">${external(github, 'GitHub')}${external(linkedin, 'LinkedIn')}</div></div></div></section>
   </main><footer class="shell footer"><span>© ${new Date().getFullYear()} Jyun-Yan Chen</span><a href="#main">Back to top ↑</a></footer>
-  <aside class="helper" aria-label="Portfolio guide">
+  <aside class="helper is-closed" aria-label="Portfolio guide">
     <div class="helper-bubble" id="helper-bubble" role="status" aria-live="polite">
       <button class="helper-close" type="button" aria-label="Close helper tip">×</button>
       <strong>Hi, I’m Clip.</strong><p class="helper-message"></p>
       <button class="helper-action" type="button"></button>
     </div>
-    <button class="helper-character" type="button" aria-label="Open portfolio helper" aria-expanded="true" aria-controls="helper-bubble" title="Ask Clip for a tip">
+    <button class="helper-character" type="button" aria-label="Open portfolio helper" aria-expanded="false" aria-controls="helper-bubble" title="Ask Clip for a tip">
       <svg viewBox="0 0 88 100" role="img" aria-label="Smiling paperclip character" xmlns="http://www.w3.org/2000/svg">
         <path class="clip-shadow" d="M45 10c18 0 30 12 30 29v34c0 13-9 22-22 22s-22-9-22-22V34c0-8 5-13 12-13s12 5 12 13v37c0 4-2 6-5 6s-5-2-5-6V39"/>
         <path class="clip-body" d="M45 10c18 0 30 12 30 29v34c0 13-9 22-22 22s-22-9-22-22V34c0-8 5-13 12-13s12 5 12 13v37c0 4-2 6-5 6s-5-2-5-6V39"/>
