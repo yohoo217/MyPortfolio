@@ -135,7 +135,7 @@ const helperCharacters = {
 function projectMarkup(id, index) {
   const p = projects[id];
   return `<article class="project ${index === 0 ? 'project-feature' : ''}">
-    <div class="project-copy"><span class="project-category">${p.category}</span><h3>${p.title}</h3><p>${p.summary}</p><p class="project-contribution">${p.contribution}</p>${p.url ? external(p.url, p.linkText, 'text-link') : ''}</div>
+    <div class="project-copy"><span class="project-category">${p.category}</span><h3>${p.title}</h3><p>${p.summary}</p><button class="project-open" type="button" data-project="${id}" aria-label="Read more about ${p.title}">Read project <span aria-hidden="true">↗</span></button></div>
   </article>`;
 }
 
@@ -143,19 +143,20 @@ document.querySelector('#app').innerHTML = `
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><div class="shell header-inner">
     <a class="brand" href="${routeLink('home')}" aria-label="Jyun-Yan Chen, home">JY<span class="brand-dot">.</span></a>
-    <nav class="main-nav" aria-label="Portfolio tabs"><a href="#work" data-tab="work">Work</a><a href="#experience" data-tab="experience">Experience</a><a href="#about" data-tab="about">About</a><a href="#contact" data-tab="contact">Contact</a></nav>
+    <nav class="main-nav" aria-label="Portfolio tabs"><a href="#home" data-tab="home">Home</a><a href="#work" data-tab="work">Work</a><a href="#experience" data-tab="experience">Experience</a><a href="#about" data-tab="about">About</a><a href="#contact" data-tab="contact">Contact</a></nav>
   </div></header>
   <main id="main">
-    <section class="hero shell" aria-labelledby="hero-title">
+    <section class="hero shell" id="home" aria-labelledby="hero-title">
       <div class="hero-copy"><p class="edition-label">${edition.label} <span>— Jyun-Yan Chen</span></p><h1 id="hero-title">${edition.title}</h1><p class="hero-intro">${edition.intro}</p><img class="name-panorama" src="${new URL('name-panorama.svg', ROOT).href}" alt="Jyun-Yan Chen typographic illustration"><div class="hero-actions"><a class="button" href="#work">Explore work <span aria-hidden="true">↗</span></a><button class="theme-icon" type="button" aria-label="Animate ${edition.label} icon" aria-pressed="false" title="Tap to animate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[editionKey]}</svg></button></div></div>
       <div class="hero-art" aria-hidden="true"><div class="art-rule"></div><span class="art-word">${edition.art}</span><span class="art-caption">JY / Selected work</span></div>
     </section>
     <div class="edition-bar"><div class="shell edition-inner"><span>Explore by focus</span><nav aria-label="Portfolio editions">${Object.entries(editions).map(([key, e]) => `<a href="${routeLink(key)}" ${key === editionKey ? 'aria-current="page"' : ''}>${e.label}</a>`).join('')}</nav></div></div>
-    <section class="section shell" id="work" aria-labelledby="work-title"><div class="section-intro"><span class="section-number">01 / Work</span><div><h2 id="work-title">Selected work<span class="period">.</span></h2><p>${edition.workIntro}</p></div></div><div class="project-list">${edition.order.map(projectMarkup).join('')}</div></section>
+    <section class="section shell" id="work" aria-labelledby="work-title"><div class="section-intro"><span class="section-number">01 / Work</span><div><h2 id="work-title">Selected work<span class="period">.</span></h2><p>${edition.workIntro}</p></div></div><div class="project-list">${edition.order.map(projectMarkup).join('')}</div><div class="project-pagination" aria-label="Project pages"><button class="page-prev" type="button" aria-label="Previous projects">← Previous</button><span class="page-status" aria-live="polite"></span><button class="page-next" type="button" aria-label="Next projects">Next →</button></div></section>
     <section class="experience-section" id="experience" aria-labelledby="experience-title"><div class="shell"><div class="section-intro"><span class="section-number">02 / Experience</span><div><h2 id="experience-title">Built in production<span class="period">.</span></h2><p>${edition.experienceIntro}</p></div></div><div class="experience-row"><span class="experience-date">2023 — 2026<br>Taipei, Taiwan</span><div><h3>Technical Solutions Engineer <span>at Aotter Inc.</span></h3><p>Built an operations platform MVP in eight weeks, reducing power-user effort by 50%. Automated workflows for seven advertising formats, reducing related manual QA by 40%. Diagnosed SDK integration issues for more than 20 publisher partners across Web, iOS, and Android.</p><img class="experience-image" src="${new URL('moptt-mobile.png', ROOT).href}" alt="Mo PTT mobile app screenshot"></div></div><div class="experience-row"><span class="experience-date">2021 — 2022<br>Taipei, Taiwan</span><div><h3>Bilingual STEM Curriculum Designer & Instructor <span>at Gymboree Education</span></h3><p>Designed and delivered more than ten bilingual STEM courses per week for young learners.</p></div></div></div></section>
     <section class="section shell about-section" id="about" aria-labelledby="about-title"><div class="section-intro"><span class="section-number">03 / About</span><div><h2 id="about-title">Curious by nature.<br>Practical by training.</h2></div></div><div class="about-columns"><p>I’m pursuing an M.S. in Artificial Intelligence at Arizona State University. My work connects software implementation with the people and systems using it.</p><div><h3>Education</h3><p>Arizona State University<br>M.S. Artificial Intelligence · Expected May 2028</p><p>Tzu Chi University<br>B.Ed. Child Development and Family Studies · 2017</p><h3>Working languages</h3><p>English and Mandarin</p></div></div></section>
     <section class="contact-section" id="contact"><div class="shell contact-inner"><span class="section-number">04 / Contact</span><div><h2>Let’s make something useful.</h2><a href="mailto:${email}" class="contact-email">${email} <span aria-hidden="true">↗</span></a><div class="socials">${external(github, 'GitHub')}${external(linkedin, 'LinkedIn')}</div></div></div></section>
-  </main><footer class="shell footer"><span>© ${new Date().getFullYear()} Jyun-Yan Chen</span><a href="#main">Back to top ↑</a></footer>
+  </main><footer class="shell footer"><span>© ${new Date().getFullYear()} Jyun-Yan Chen</span><a href="#home" data-tab="home">Back to home ↑</a></footer>
+  <dialog class="project-dialog" aria-labelledby="project-dialog-title"><button class="dialog-close" type="button" aria-label="Close project details">×</button><div class="dialog-content"></div></dialog>
   <aside class="helper is-closed" aria-label="Portfolio guide">
     <div class="helper-bubble" id="helper-bubble" role="status" aria-live="polite">
       <button class="helper-close" type="button" aria-label="Close helper tip">×</button>
@@ -167,17 +168,16 @@ document.querySelector('#app').innerHTML = `
     </button>
   </aside>`;
 
-const panels = ['work', 'experience', 'about', 'contact'];
+const panels = ['home', 'work', 'experience', 'about', 'contact'];
 function showTab(id, scroll = false) {
-  const selected = panels.includes(id) ? id : 'work';
+  const selected = panels.includes(id) ? id : 'home';
   panels.forEach(panel => { document.getElementById(panel).hidden = panel !== selected; });
-  document.querySelector('.hero').hidden = selected !== 'work';
   document.querySelectorAll('[data-tab]').forEach(link => {
     if (link.dataset.tab === selected) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
   if (typeof updateHelper === 'function') updateHelper(selected);
-  if (scroll) window.scrollTo({top: 0, behavior: 'smooth'});
+  if (scroll) document.getElementById(selected).scrollTop = 0;
 }
 document.querySelectorAll('[data-tab], .hero-actions .button').forEach(link => link.addEventListener('click', event => {
   const id = link.getAttribute('href').slice(1);
@@ -187,6 +187,33 @@ document.querySelectorAll('[data-tab], .hero-actions .button').forEach(link => l
   showTab(id, true);
 }));
 window.addEventListener('popstate', () => showTab(location.hash.slice(1)));
+const pageSize = 4;
+let projectPage = 0;
+const projectCards = [...document.querySelectorAll('.project')];
+const pageCount = Math.ceil(projectCards.length / pageSize);
+const pagePrev = document.querySelector('.page-prev');
+const pageNext = document.querySelector('.page-next');
+function showProjectPage(page) {
+  projectPage = Math.min(Math.max(page, 0), pageCount - 1);
+  projectCards.forEach((card, index) => { card.hidden = Math.floor(index / pageSize) !== projectPage; });
+  pagePrev.disabled = projectPage === 0;
+  pageNext.disabled = projectPage === pageCount - 1;
+  document.querySelector('.page-status').textContent = `${projectPage + 1} / ${pageCount}`;
+}
+pagePrev.addEventListener('click', () => showProjectPage(projectPage - 1));
+pageNext.addEventListener('click', () => showProjectPage(projectPage + 1));
+showProjectPage(0);
+const projectDialog = document.querySelector('.project-dialog');
+let projectTrigger;
+document.querySelectorAll('.project-open').forEach(button => button.addEventListener('click', () => {
+  const p = projects[button.dataset.project];
+  projectTrigger = button;
+  projectDialog.querySelector('.dialog-content').innerHTML = `<span class="project-category">${p.category}</span><h2 id="project-dialog-title">${p.title}</h2><p>${p.summary}</p><h3>What I built</h3><p>${p.contribution}</p>${p.url ? external(p.url, p.linkText, 'text-link') : ''}`;
+  projectDialog.showModal();
+}));
+projectDialog.querySelector('.dialog-close').addEventListener('click', () => projectDialog.close());
+projectDialog.addEventListener('click', event => { if (event.target === projectDialog) projectDialog.close(); });
+projectDialog.addEventListener('close', () => projectTrigger?.focus());
 const iconButton = document.querySelector('.theme-icon');
 iconButton.addEventListener('click', () => {
   const active = iconButton.getAttribute('aria-pressed') !== 'true';
@@ -198,6 +225,7 @@ const helper = document.querySelector('.helper');
 const helperToggle = document.querySelector('.helper-character');
 const helperAction = document.querySelector('.helper-action');
 const helperTips = {
+  home: {text: `Welcome to the ${edition.label.toLowerCase()} edition. Choose a tab to explore.`, action: 'Explore projects', target: 'work'},
   work: {text: `This ${edition.label.toLowerCase()} edition puts the most relevant projects first.`, action: 'See experience', target: 'experience'},
   experience: {text: 'The Aotter role connects product needs, automation, and publisher integrations.', action: 'Read about Jyun-Yan', target: 'about'},
   about: {text: 'Curious about the work behind this portfolio?', action: 'Explore projects', target: 'work'},
@@ -210,7 +238,7 @@ function updateHelper(tab) {
   helperAction.textContent = tip.action + ' ↗';
   helperAction.dataset.target = tip.target;
 }
-updateHelper(panels.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'work');
+updateHelper(panels.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
 helperToggle.addEventListener('click', () => {
   const open = helper.classList.toggle('is-closed') === false;
   helperToggle.setAttribute('aria-expanded', String(open));
