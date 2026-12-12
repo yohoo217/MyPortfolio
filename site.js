@@ -96,6 +96,13 @@ document.title = `${edition.label} — Jyun-Yan Chen`;
 
 const routeLink = key => key === 'home' ? ROOT.href : new URL(`${key}/`, ROOT).href;
 const external = (url, text, className = '') => `<a class="${className}" href="${url}" target="_blank" rel="noopener noreferrer">${text}<span aria-hidden="true">↗</span></a>`;
+const icons = {
+  home: '<path d="M5 18V6l7 6 7-6v12"/><circle cx="12" cy="12" r="2"/>',
+  adtech: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/>',
+  ai: '<circle cx="5" cy="12" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M7 11 16 6M7 13l9 5M18 7v10"/>',
+  systems: '<path d="M2 12h4l2-5 4 10 3-7 2 2h5"/>',
+  software: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 17h7m-3.5-3.5v7"/>'
+};
 
 function projectMarkup(id, index) {
   const p = projects[id];
@@ -109,11 +116,11 @@ document.querySelector('#app').innerHTML = `
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><div class="shell header-inner">
     <a class="brand" href="${routeLink('home')}" aria-label="Jyun-Yan Chen, home">JY<span class="brand-dot">.</span></a>
-    <nav class="main-nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="mailto:${email}">Contact</a></nav>
+    <nav class="main-nav" aria-label="Portfolio tabs"><a href="#work" data-tab="work">Work</a><a href="#experience" data-tab="experience">Experience</a><a href="#about" data-tab="about">About</a><a href="#contact" data-tab="contact">Contact</a></nav>
   </div></header>
   <main id="main">
     <section class="hero shell" aria-labelledby="hero-title">
-      <div class="hero-copy"><p class="edition-label">${edition.label} <span>— Jyun-Yan Chen</span></p><h1 id="hero-title">${edition.title}</h1><p class="hero-intro">${edition.intro}</p><a class="button" href="#work">Explore work <span aria-hidden="true">↗</span></a></div>
+      <div class="hero-copy"><p class="edition-label">${edition.label} <span>— Jyun-Yan Chen</span></p><h1 id="hero-title">${edition.title}</h1><p class="hero-intro">${edition.intro}</p><div class="hero-actions"><a class="button" href="#work">Explore work <span aria-hidden="true">↗</span></a><button class="theme-icon" type="button" aria-label="Animate ${edition.label} icon" aria-pressed="false" title="Tap to animate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[editionKey]}</svg></button></div></div>
       <div class="hero-art" aria-hidden="true"><div class="art-rule"></div><span class="art-word">${edition.art}</span><span class="art-caption">JY / Selected work</span></div>
     </section>
     <div class="edition-bar"><div class="shell edition-inner"><span>Explore by focus</span><nav aria-label="Portfolio editions">${Object.entries(editions).map(([key, e]) => `<a href="${routeLink(key)}" ${key === editionKey ? 'aria-current="page"' : ''}>${e.label}</a>`).join('')}</nav></div></div>
@@ -122,3 +129,30 @@ document.querySelector('#app').innerHTML = `
     <section class="section shell about-section" id="about" aria-labelledby="about-title"><div class="section-intro"><span class="section-number">03 / About</span><div><h2 id="about-title">Curious by nature.<br>Practical by training.</h2></div></div><div class="about-columns"><p>I’m pursuing an M.S. in Artificial Intelligence at Arizona State University. My work connects software implementation with the people and systems using it.</p><div><h3>Education</h3><p>Arizona State University<br>M.S. Artificial Intelligence · Expected May 2028</p><p>Tzu Chi University<br>B.Ed. Child Development and Family Studies · 2017</p><h3>Working languages</h3><p>English and Mandarin</p></div></div></section>
     <section class="contact-section" id="contact"><div class="shell contact-inner"><span class="section-number">04 / Contact</span><div><h2>Let’s make something useful.</h2><a href="mailto:${email}" class="contact-email">${email} <span aria-hidden="true">↗</span></a><div class="socials">${external(github, 'GitHub')}${external(linkedin, 'LinkedIn')}</div></div></div></section>
   </main><footer class="shell footer"><span>© ${new Date().getFullYear()} Jyun-Yan Chen</span><a href="#main">Back to top ↑</a></footer>`;
+
+const panels = ['work', 'experience', 'about', 'contact'];
+function showTab(id, scroll = false) {
+  const selected = panels.includes(id) ? id : 'work';
+  panels.forEach(panel => { document.getElementById(panel).hidden = panel !== selected; });
+  document.querySelector('.hero').hidden = selected !== 'work';
+  document.querySelectorAll('[data-tab]').forEach(link => {
+    if (link.dataset.tab === selected) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  if (scroll) window.scrollTo({top: 0, behavior: 'smooth'});
+}
+document.querySelectorAll('[data-tab], .hero-actions .button').forEach(link => link.addEventListener('click', event => {
+  const id = link.getAttribute('href').slice(1);
+  if (!panels.includes(id)) return;
+  event.preventDefault();
+  history.pushState(null, '', `#${id}`);
+  showTab(id, true);
+}));
+window.addEventListener('popstate', () => showTab(location.hash.slice(1)));
+showTab(location.hash.slice(1));
+const iconButton = document.querySelector('.theme-icon');
+iconButton.addEventListener('click', () => {
+  const active = iconButton.getAttribute('aria-pressed') !== 'true';
+  iconButton.setAttribute('aria-pressed', String(active));
+  document.querySelector('.hero-art').classList.toggle('is-active', active);
+});
