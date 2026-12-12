@@ -193,6 +193,7 @@ const projectCards = [...document.querySelectorAll('.project')];
 const pageCount = Math.ceil(projectCards.length / pageSize);
 const pagePrev = document.querySelector('.page-prev');
 const pageNext = document.querySelector('.page-next');
+document.querySelector('.project-pagination').hidden = pageCount === 1;
 function showProjectPage(page) {
   projectPage = Math.min(Math.max(page, 0), pageCount - 1);
   projectCards.forEach((card, index) => { card.hidden = Math.floor(index / pageSize) !== projectPage; });
