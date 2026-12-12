@@ -6,46 +6,46 @@ const linkedin = 'https://www.linkedin.com/in/jyun-yan-chen-3a746422b/';
 const projects = {
   ads: {
     number: '01', category: 'Advertising operations', title: 'Ad-Creation Automation',
-    summary: 'A guided workflow for validation, image uploads, and batch creation across seven advertising formats.',
-    contribution: 'Built with Flask, Playwright, and MongoDB. Reduced related manual QA effort by 40%.',
+    summary: 'Creative operations involved checking inputs, uploading assets, and creating ads in seven different formats. This tool brings those repetitive steps into one guided workflow so teams can catch errors before submission.',
+    contribution: 'I built the Flask interface, Playwright browser automation, and MongoDB-backed workflow. The automation reduced related manual QA effort by 40% while keeping validation visible to the operator.',
     detail: 'Seven ad formats', visual: 'AD / 07', tone: 'orange',
     url: 'https://github.com/yohoo217/ad-automation-scripts', linkText: 'View repository'
   },
   desk: {
     number: '02', category: 'Computer vision', title: 'DeskGuard',
-    summary: 'A local computer vision demo that captures positive, negative, and hard-negative examples.',
-    contribution: 'Built temporal decision logic and verified it with unit tests.',
+    summary: 'A local computer vision experiment for deciding when a desk scene should trigger an alert. The dataset includes positive, negative, and difficult negative examples, so the demo can be checked against cases that look similar.',
+    contribution: 'I built the observation-to-decision flow and temporal logic that considers changes over time instead of relying on a single frame. Unit tests exercise the decision behavior; this remains a local demo.',
     detail: 'Observation → decision', visual: 'CV / 02', tone: 'blue'
   },
   game: {
     number: '03', category: 'Applied machine learning', title: 'AI Game Agent',
-    summary: 'A Python and PyTorch agent exploring when to move across falling platforms in an arcade game.',
-    contribution: 'Explores observations, actions, and measured changes in behavior.',
+    summary: 'An arcade-game learning project built around a practical question: how can an agent decide when to move as platforms fall? The environment turns each game state into observations and exposes actions the agent can try.',
+    contribution: 'I use Python and PyTorch to explore the training loop and compare behavior over repeated play. This is an experiment in observations, actions, and evaluation, not a claim of a solved game.',
     detail: 'Observe / act / learn', visual: 'ML / 03', tone: 'blue'
   },
   maker: {
     number: '04', category: 'Product engineering', title: 'DevilMaker',
-    summary: 'A discussion board for maker ideas with anonymous posting, image uploads, and STL previews.',
-    contribution: 'Built with Nuxt, Vue, TypeScript, and SQLite.',
+    summary: 'A place where makers can share an idea, attach an image or STL model, and discuss how to turn it into a physical object. Visitors can post with a nickname, browse approved ideas, and reply to a particular project version.',
+    contribution: 'I built the Nuxt and Vue interface, TypeScript server routes, SQLite storage, file previews, and an admin review flow for posts and edits. Private edit links let authors propose changes without requiring accounts.',
     detail: 'Ideas into objects', visual: 'DM / 04', tone: 'ink',
     url: 'https://github.com/yohoo217/DevilMaker', linkText: 'View repository'
   },
   quest: {
     number: '05', category: 'Connected devices', title: 'Quest 3 IoT Control',
-    summary: 'A pinch gesture on Quest 3 toggles a physical relay and LED over MQTT.',
-    contribution: 'The mixed reality view includes a digital twin of the device.',
+    summary: 'A mixed reality interaction prototype connecting a hand gesture to a real device. Pinching in the Quest 3 view sends an MQTT command that toggles a physical relay and LED.',
+    contribution: 'The scene also shows a digital twin of the device, making the relationship between the virtual control and physical state easier to follow. The project explores the full gesture-to-message-to-device path.',
     detail: 'Gesture → MQTT → device', visual: 'XR / 05', tone: 'green'
   },
   ptt: {
     number: '06', category: 'Data workflow', title: 'PTT Scraper & Analysis',
-    summary: 'Python scrapers collect posts and comments via API, analyze them, and export structured data.',
-    contribution: 'Review-ready output in Google Sheets.',
+    summary: 'A data workflow for turning PTT discussions into something easier to inspect. Python scripts collect posts and comments through an API, organize the text, and prepare it for analysis.',
+    contribution: 'The resulting structured output is exported to Google Sheets for review. The project focuses on the path from collection to a usable table rather than a polished standalone product.',
     detail: 'Collect / analyze / export', visual: 'DATA / 06', tone: 'ink'
   },
   fab: {
     number: '07', category: 'Equipment monitoring · In progress', title: 'FabGuard',
-    summary: 'A semiconductor equipment monitoring prototype for the QNX Global Hackathon.',
-    contribution: 'Work in progress: Python simulation, FastAPI telemetry, anomaly alerts, and a monitoring dashboard.',
+    summary: 'A fault replay and monitoring prototype for semiconductor equipment software. A Python simulator produces sensor readings and deadline faults, which travel through TCP telemetry to a FastAPI service and a live React dashboard.',
+    contribution: 'I connected anomaly detection, explicit limit checks, SQLite event logs, and replay reports so abnormal runs can be inspected. The C++ agent has been tested in Linux host mode; QNX target execution remains to be validated.',
     detail: 'Prototype in progress', visual: 'FG / 07', tone: 'green'
   }
 };
