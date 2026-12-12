@@ -28,3 +28,21 @@ html[data-edition=home]{--bg:#f7f7f4;--ink:#191b1a;--muted:#626764;--line:#d5d8d
 @keyframes clip-wave{50%{transform:rotate(-17deg) translateY(-5px)}}@keyframes clip-blink{0%,94%,98%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 @media(max-width:700px){.helper{right:12px;bottom:8px}.helper-character{width:54px;height:62px}.helper-bubble{width:min(270px,calc(100vw - 28px))}}
 @media(prefers-reduced-motion:reduce){.helper-character.is-waving,.clip-eye{animation:none}}
+
+/* Reading scale shared by every portfolio edition. */
+.main-nav a{font-size:1rem}
+.edition-label,.edition-inner>span,.section-number,.project-category,.experience-date,.about-columns h3{font-size:.9rem}
+.art-caption,.visual-index,.visual-detail{font-size:.85rem}
+.edition-inner a{font-size:.98rem}
+.hero-intro{font-size:clamp(1.12rem,1.5vw,1.3rem)}
+.section-intro p{font-size:1.18rem}
+.project-copy p{font-size:1.12rem}
+.project-copy .project-contribution{font-size:1.04rem}
+.experience-row p,.about-columns div p{font-size:1.1rem}
+.button,.text-link,.socials a{font-size:1rem}
+.footer{font-size:.95rem}
+.helper-bubble{font-size:1rem}
+.helper-bubble strong{font-size:1.08rem}
+.helper-action{font-size:.98rem}
+@media(max-width:700px){.main-nav{gap:clamp(8px,3vw,16px)}.main-nav a{font-size:.9rem}.edition-inner a{font-size:.94rem;padding:8px 9px}.hero-intro{font-size:1.15rem}.section-intro p,.project-copy p,.experience-row p,.about-columns div p{font-size:1.08rem}}
+@media(max-width:390px){.main-nav{gap:8px}.main-nav a{font-size:.82rem}.brand{font-size:1.4rem}}
