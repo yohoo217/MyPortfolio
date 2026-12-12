@@ -95,6 +95,7 @@ body{background:radial-gradient(circle at 78% 16%,#2b3a30,var(--bg) 48%) fixed}
 .contact-section{background:#171c18;border-top:1px solid var(--line)}
 .contact-email:hover{color:var(--accent)}
 .helper-bubble{background:#f4f1e9;color:#202526}
+@media(max-width:950px){.project-list{grid-template-columns:1fr}}
 @media(max-width:700px){
   .header-inner{gap:10px}.main-nav{gap:1px}.main-nav a{padding:8px 7px;font-size:.86rem}
   .hero{padding-block:0;gap:0}.hero-copy{padding:52px 0 36px}.hero-art{min-height:300px;margin:0 0 32px}
