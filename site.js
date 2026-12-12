@@ -103,6 +103,13 @@ const icons = {
   systems: '<path d="M2 12h4l2-5 4 10 3-7 2 2h5"/>',
   software: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 17h7m-3.5-3.5v7"/>'
 };
+const helperCharacters = {
+  home: {name: 'Pip', label: 'Smiling pencil character', svg: '<path d="M27 68 53 12q5-9 14-4l9 5q8 5 4 13L54 82 27 95Z" fill="#f6c65b" stroke="#273136" stroke-width="3"/><path d="m27 68 27 14-27 13Z" fill="#e8bf96" stroke="#273136" stroke-width="3"/><path d="m27 95 7-13 6 7Z" fill="#273136"/><path d="m53 12 23 14" stroke="#fff2c5" stroke-width="4"/><circle cx="49" cy="54" r="2.5"/><circle cx="62" cy="59" r="2.5"/><path d="M49 66q5 7 12 2" fill="none" stroke="#273136" stroke-width="2" stroke-linecap="round"/>'},
+  adtech: {name: 'Echo', label: 'Smiling megaphone character', svg: '<path d="M14 38h20l36-20v52L34 52H14q-5 0-5-5v-4q0-5 5-5Z" fill="#f05225" stroke="#273136" stroke-width="3" stroke-linejoin="round"/><path d="m20 52 8 28h15l-9-28" fill="#ffb593" stroke="#273136" stroke-width="3"/><path d="M71 30q12 14 0 28" fill="none" stroke="#f05225" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="40" r="2.5" fill="#273136"/><circle cx="49" cy="34" r="2.5" fill="#273136"/><path d="M39 47q6 5 12-1" fill="none" stroke="#273136" stroke-width="2" stroke-linecap="round"/>'},
+  ai: {name: 'Byte', label: 'Smiling robot character', svg: '<path d="M44 10v12m0-12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" fill="#a9c6ff" stroke="#273136" stroke-width="3"/><rect x="10" y="22" width="68" height="58" rx="15" fill="#b9d2ff" stroke="#273136" stroke-width="3"/><rect x="18" y="33" width="52" height="35" rx="10" fill="#f6f9ff"/><circle cx="32" cy="49" r="4" fill="#315ec5"/><circle cx="56" cy="49" r="4" fill="#315ec5"/><path d="M37 59q7 6 14 0" fill="none" stroke="#315ec5" stroke-width="2" stroke-linecap="round"/><path d="M10 43H4m74 0h6" stroke="#273136" stroke-width="4" stroke-linecap="round"/>'},
+  systems: {name: 'Pulse', label: 'Smiling microchip character', svg: '<rect x="16" y="19" width="56" height="62" rx="11" fill="#8fd0af" stroke="#173b31" stroke-width="3"/><path d="M27 12v7m17-7v7m17-7v7M27 81v7m17-7v7m17-7v7M9 34h7M9 51h7M9 67h7m56-33h7m-7 17h7m-7 16h7" stroke="#173b31" stroke-width="4" stroke-linecap="round"/><circle cx="35" cy="46" r="3" fill="#173b31"/><circle cx="54" cy="46" r="3" fill="#173b31"/><path d="M36 60q8 6 16 0" fill="none" stroke="#173b31" stroke-width="2.5" stroke-linecap="round"/><path d="M24 29h40" stroke="#c9efdb" stroke-width="2"/>'},
+  software: {name: 'Clip', label: 'Smiling paperclip character', svg: '<path class="clip-shadow" d="M45 10c18 0 30 12 30 29v34c0 13-9 22-22 22s-22-9-22-22V34c0-8 5-13 12-13s12 5 12 13v37c0 4-2 6-5 6s-5-2-5-6V39"/><path class="clip-body" d="M45 10c18 0 30 12 30 29v34c0 13-9 22-22 22s-22-9-22-22V34c0-8 5-13 12-13s12 5 12 13v37c0 4-2 6-5 6s-5-2-5-6V39"/><ellipse cx="45" cy="48" rx="4" ry="6" fill="#fff"/><ellipse cx="59" cy="48" rx="4" ry="6" fill="#fff"/><circle class="clip-eye" cx="46" cy="49" r="2" fill="#172029"/><circle class="clip-eye" cx="60" cy="49" r="2" fill="#172029"/><path d="M47 59q7 7 14 0" fill="none" stroke="#172029" stroke-width="2.5" stroke-linecap="round"/>'}
+};
 
 function projectMarkup(id, index) {
   const p = projects[id];
@@ -132,17 +139,11 @@ document.querySelector('#app').innerHTML = `
   <aside class="helper is-closed" aria-label="Portfolio guide">
     <div class="helper-bubble" id="helper-bubble" role="status" aria-live="polite">
       <button class="helper-close" type="button" aria-label="Close helper tip">×</button>
-      <strong>Hi, I’m Clip.</strong><p class="helper-message"></p>
+      <strong>Hi, I’m ${helperCharacters[editionKey].name}.</strong><p class="helper-message"></p>
       <button class="helper-action" type="button"></button>
     </div>
-    <button class="helper-character" type="button" aria-label="Open portfolio helper" aria-expanded="false" aria-controls="helper-bubble" title="Ask Clip for a tip">
-      <svg viewBox="0 0 88 100" role="img" aria-label="Smiling paperclip character" xmlns="http://www.w3.org/2000/svg">
-        <path class="clip-shadow" d="M45 10c18 0 30 12 30 29v34c0 13-9 22-22 22s-22-9-22-22V34c0-8 5-13 12-13s12 5 12 13v37c0 4-2 6-5 6s-5-2-5-6V39"/>
-        <path class="clip-body" d="M45 10c18 0 30 12 30 29v34c0 13-9 22-22 22s-22-9-22-22V34c0-8 5-13 12-13s12 5 12 13v37c0 4-2 6-5 6s-5-2-5-6V39"/>
-        <ellipse cx="45" cy="48" rx="4" ry="6" fill="#fff"/><ellipse cx="59" cy="48" rx="4" ry="6" fill="#fff"/>
-        <circle class="clip-eye" cx="46" cy="49" r="2" fill="#172029"/><circle class="clip-eye" cx="60" cy="49" r="2" fill="#172029"/>
-        <path d="M47 59q7 7 14 0" fill="none" stroke="#172029" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>
+    <button class="helper-character" type="button" aria-label="Open ${helperCharacters[editionKey].name} portfolio helper" aria-expanded="false" aria-controls="helper-bubble" title="Ask ${helperCharacters[editionKey].name} for a tip">
+      <svg viewBox="0 0 88 100" role="img" aria-label="${helperCharacters[editionKey].label}" xmlns="http://www.w3.org/2000/svg">${helperCharacters[editionKey].svg}</svg>
     </button>
   </aside>`;
 
@@ -193,7 +194,7 @@ updateHelper(panels.includes(location.hash.slice(1)) ? location.hash.slice(1) : 
 helperToggle.addEventListener('click', () => {
   const open = helper.classList.toggle('is-closed') === false;
   helperToggle.setAttribute('aria-expanded', String(open));
-  helperToggle.setAttribute('aria-label', open ? 'Close portfolio helper' : 'Open portfolio helper');
+  helperToggle.setAttribute('aria-label', `${open ? 'Close' : 'Open'} ${helperCharacters[editionKey].name} portfolio helper`);
   helperToggle.classList.remove('is-waving');
   void helperToggle.offsetWidth;
   helperToggle.classList.add('is-waving');
@@ -201,7 +202,7 @@ helperToggle.addEventListener('click', () => {
 helper.querySelector('.helper-close').addEventListener('click', () => {
   helper.classList.add('is-closed');
   helperToggle.setAttribute('aria-expanded', 'false');
-  helperToggle.setAttribute('aria-label', 'Open portfolio helper');
+  helperToggle.setAttribute('aria-label', `Open ${helperCharacters[editionKey].name} portfolio helper`);
   helperToggle.focus();
 });
 helperAction.addEventListener('click', () => {
