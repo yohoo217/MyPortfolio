@@ -128,7 +128,23 @@ document.querySelector('#app').innerHTML = `
     <section class="experience-section" id="experience" aria-labelledby="experience-title"><div class="shell"><div class="section-intro"><span class="section-number">02 / Experience</span><div><h2 id="experience-title">Built in production<span class="period">.</span></h2><p>${edition.experienceIntro}</p></div></div><div class="experience-row"><span class="experience-date">2023 — 2026<br>Taipei, Taiwan</span><div><h3>Technical Solutions Engineer <span>at Aotter Inc.</span></h3><p>Built an operations platform MVP in eight weeks, reducing power-user effort by 50%. Automated workflows for seven advertising formats, reducing related manual QA by 40%. Diagnosed SDK integration issues for more than 20 publisher partners across Web, iOS, and Android.</p></div></div><div class="experience-row"><span class="experience-date">2021 — 2022<br>Taipei, Taiwan</span><div><h3>Bilingual STEM Curriculum Designer & Instructor <span>at Gymboree Education</span></h3><p>Designed and delivered more than ten bilingual STEM courses per week for young learners.</p></div></div></div></section>
     <section class="section shell about-section" id="about" aria-labelledby="about-title"><div class="section-intro"><span class="section-number">03 / About</span><div><h2 id="about-title">Curious by nature.<br>Practical by training.</h2></div></div><div class="about-columns"><p>I’m pursuing an M.S. in Artificial Intelligence at Arizona State University. My work connects software implementation with the people and systems using it.</p><div><h3>Education</h3><p>Arizona State University<br>M.S. Artificial Intelligence · Expected May 2028</p><p>Tzu Chi University<br>B.Ed. Child Development and Family Studies · 2017</p><h3>Working languages</h3><p>English and Mandarin</p></div></div></section>
     <section class="contact-section" id="contact"><div class="shell contact-inner"><span class="section-number">04 / Contact</span><div><h2>Let’s make something useful.</h2><a href="mailto:${email}" class="contact-email">${email} <span aria-hidden="true">↗</span></a><div class="socials">${external(github, 'GitHub')}${external(linkedin, 'LinkedIn')}</div></div></div></section>
-  </main><footer class="shell footer"><span>© ${new Date().getFullYear()} Jyun-Yan Chen</span><a href="#main">Back to top ↑</a></footer>`;
+  </main><footer class="shell footer"><span>© ${new Date().getFullYear()} Jyun-Yan Chen</span><a href="#main">Back to top ↑</a></footer>
+  <aside class="helper" aria-label="Portfolio guide">
+    <div class="helper-bubble" id="helper-bubble" role="status" aria-live="polite">
+      <button class="helper-close" type="button" aria-label="Close helper tip">×</button>
+      <strong>Hi, I’m Clip.</strong><p class="helper-message"></p>
+      <button class="helper-action" type="button"></button>
+    </div>
+    <button class="helper-character" type="button" aria-label="Open portfolio helper" aria-expanded="true" aria-controls="helper-bubble" title="Ask Clip for a tip">
+      <svg viewBox="0 0 88 100" role="img" aria-label="Smiling paperclip character" xmlns="http://www.w3.org/2000/svg">
+        <path class="clip-shadow" d="M45 10c18 0 30 12 30 29v34c0 13-9 22-22 22s-22-9-22-22V34c0-8 5-13 12-13s12 5 12 13v37c0 4-2 6-5 6s-5-2-5-6V39"/>
+        <path class="clip-body" d="M45 10c18 0 30 12 30 29v34c0 13-9 22-22 22s-22-9-22-22V34c0-8 5-13 12-13s12 5 12 13v37c0 4-2 6-5 6s-5-2-5-6V39"/>
+        <ellipse cx="45" cy="48" rx="4" ry="6" fill="#fff"/><ellipse cx="59" cy="48" rx="4" ry="6" fill="#fff"/>
+        <circle class="clip-eye" cx="46" cy="49" r="2" fill="#172029"/><circle class="clip-eye" cx="60" cy="49" r="2" fill="#172029"/>
+        <path d="M47 59q7 7 14 0" fill="none" stroke="#172029" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </aside>`;
 
 const panels = ['work', 'experience', 'about', 'contact'];
 function showTab(id, scroll = false) {
@@ -139,6 +155,7 @@ function showTab(id, scroll = false) {
     if (link.dataset.tab === selected) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
+  if (typeof updateHelper === 'function') updateHelper(selected);
   if (scroll) window.scrollTo({top: 0, behavior: 'smooth'});
 }
 document.querySelectorAll('[data-tab], .hero-actions .button').forEach(link => link.addEventListener('click', event => {
@@ -149,10 +166,48 @@ document.querySelectorAll('[data-tab], .hero-actions .button').forEach(link => l
   showTab(id, true);
 }));
 window.addEventListener('popstate', () => showTab(location.hash.slice(1)));
-showTab(location.hash.slice(1));
 const iconButton = document.querySelector('.theme-icon');
 iconButton.addEventListener('click', () => {
   const active = iconButton.getAttribute('aria-pressed') !== 'true';
   iconButton.setAttribute('aria-pressed', String(active));
   document.querySelector('.hero-art').classList.toggle('is-active', active);
 });
+
+const helper = document.querySelector('.helper');
+const helperToggle = document.querySelector('.helper-character');
+const helperAction = document.querySelector('.helper-action');
+const helperTips = {
+  work: {text: `This ${edition.label.toLowerCase()} edition puts the most relevant projects first.`, action: 'See experience', target: 'experience'},
+  experience: {text: 'The Aotter role connects product needs, automation, and publisher integrations.', action: 'Read about Jyun-Yan', target: 'about'},
+  about: {text: 'Curious about the work behind this portfolio?', action: 'Explore projects', target: 'work'},
+  contact: {text: 'Have a role or project in mind? A short email is a great start.', action: 'Write an email', target: 'email'}
+};
+function updateHelper(tab) {
+  if (!helper) return;
+  const tip = helperTips[tab];
+  helper.querySelector('.helper-message').textContent = tip.text;
+  helperAction.textContent = tip.action + ' ↗';
+  helperAction.dataset.target = tip.target;
+}
+updateHelper(panels.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'work');
+helperToggle.addEventListener('click', () => {
+  const open = helper.classList.toggle('is-closed') === false;
+  helperToggle.setAttribute('aria-expanded', String(open));
+  helperToggle.setAttribute('aria-label', open ? 'Close portfolio helper' : 'Open portfolio helper');
+  helperToggle.classList.remove('is-waving');
+  void helperToggle.offsetWidth;
+  helperToggle.classList.add('is-waving');
+});
+helper.querySelector('.helper-close').addEventListener('click', () => {
+  helper.classList.add('is-closed');
+  helperToggle.setAttribute('aria-expanded', 'false');
+  helperToggle.setAttribute('aria-label', 'Open portfolio helper');
+  helperToggle.focus();
+});
+helperAction.addEventListener('click', () => {
+  const target = helperAction.dataset.target;
+  if (target === 'email') { location.href = `mailto:${email}`; return; }
+  history.pushState(null, '', `#${target}`);
+  showTab(target, true);
+});
+showTab(location.hash.slice(1));
