@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jyun-Yan Chen · Data engineering &amp; analytics</title>
+<title>Jyun-Yan Chen · Data Analytics &amp; Engineering</title>
 <meta name="description" content="Jyun-Yan Chen’s software engineering portfolio. Data engineering and analytics portfolio. Event streaming, equipment telemetry, data validation, and computer vision.">
 <style>
-:root{--ink:#101311;--paper:#f4f1e9;--muted:#aeb8ad;--lime:#c7f36b;--line:#39443b;--coral:#e88476;--purple:#7567cf}*{box-sizing:border-box}html{background:var(--ink)}@media(min-width:1200px){html{font-size:18px}}@media(min-width:1800px){html{font-size:20px}}@media(min-width:1200px) and (max-width:1500px){.panel h2{font-size:clamp(3rem,5.5vw,5.5rem);letter-spacing:-.055em}}body{margin:0;background:radial-gradient(circle at 78% 16%,#2b3a30,#101311 46%);color:var(--paper);font:1rem/1.5 Inter,system-ui,sans-serif;overflow:auto}body:before{content:"BUILD / TEST / LEARN";position:fixed;inset:15vh -8vw auto;z-index:0;color:#263228;font-size:17vw;font-weight:950;letter-spacing:-.055em;white-space:nowrap;pointer-events:none;opacity:.62}body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.16;background-image:linear-gradient(#849486 1px,transparent 1px),linear-gradient(90deg,#849486 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(to bottom,black,transparent 90%)}a{color:inherit}.head{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;border-bottom:1px solid var(--line);position:relative;z-index:4;background:#101311d9;backdrop-filter:blur(12px)}.mark{font-size:1.25rem;font-weight:950;text-decoration:none}.nav{display:flex;gap:3px;align-items:center}.nav a{background:none;border:0;color:var(--muted);padding:9px 12px;border-radius:999px;font:inherit;cursor:pointer;transition:.25s}.nav a.active,.nav a:hover{color:var(--ink);background:var(--lime)}.email{border:1px solid var(--line);padding:9px 16px;border-radius:999px;text-decoration:none;margin-left:12px}
+:root{--ink:#101311;--paper:#f4f1e9;--muted:#aeb8ad;--lime:#c7f36b;--line:#39443b;--coral:#e88476;--purple:#7567cf}*{box-sizing:border-box}html{background:var(--ink)}@media(min-width:1200px){html{font-size:18px}}@media(min-width:1800px){html{font-size:20px}}@media(min-width:1200px) and (max-width:1500px){.panel h2{font-size:clamp(3rem,5.5vw,5.5rem);letter-spacing:-.055em}}body{margin:0;background:radial-gradient(circle at 78% 16%,#2b3a30,#101311 46%);color:var(--paper);font:1rem/1.5 Inter,system-ui,sans-serif;overflow:auto}body:before{content:"DATA / ANALYTICS";position:fixed;inset:15vh -8vw auto;z-index:0;color:#263228;font-size:17vw;font-weight:950;letter-spacing:-.055em;white-space:nowrap;pointer-events:none;opacity:.62}body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.16;background-image:linear-gradient(#849486 1px,transparent 1px),linear-gradient(90deg,#849486 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(to bottom,black,transparent 90%)}a{color:inherit}.head{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;border-bottom:1px solid var(--line);position:relative;z-index:4;background:#101311d9;backdrop-filter:blur(12px)}.mark{font-size:1.25rem;font-weight:950;text-decoration:none}.nav{display:flex;gap:3px;align-items:center}.nav a{background:none;border:0;color:var(--muted);padding:9px 12px;border-radius:999px;font:inherit;cursor:pointer;transition:.25s}.nav a.active,.nav a:hover{color:var(--ink);background:var(--lime)}.email{border:1px solid var(--line);padding:9px 16px;border-radius:999px;text-decoration:none;margin-left:12px}
 body{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto}
 header,main,footer{position:relative;z-index:1}
 .head{height:clamp(60px,9vh,84px)}a{text-decoration:none}button{color:inherit;background:none;font:inherit;cursor:pointer;border:none}
@@ -101,6 +101,9 @@ footer{flex-wrap:wrap;gap:6px}.jobs{grid-template-columns:1fr 1fr}.jobs button{p
 #inputs button{flex:1;padding:6px 0;border:1px solid #567266;border-radius:8px;font-size:.92rem}
 #inputs button[aria-pressed=true]{background:#92d9ea;color:#101311;font-weight:700}
 #about #inputs:not([hidden]) + figcaption{min-height:0}
+.projects .diagram[aria-label^="Week"] text{font-size:16px}
+#home h1{font-size:min(4.65vw,9.5vh,5rem)}
+@media(max-width:900px){#home h1{font-size:clamp(2rem,8vw,4rem)}}
 </style></head>
 <body>
 <header class="head"><a class="mark" href="#home">JY</a>
@@ -109,24 +112,24 @@ footer{flex-wrap:wrap;gap:6px}.jobs{grid-template-columns:1fr 1fr}.jobs button{p
 <main>
 <section id="home" class="split">
 <div><div class="ey">Data engineering &amp; analytics · Summer 2027</div>
-<h1>Building data<br>pipelines people<br><em>can rely on.</em></h1>
-<p class="lead">I’m Jyun-Yan Chen, an AI graduate student at Arizona State University. I build pipelines that turn event streams, sensor readings, and operational records into data teams can use.</p>
+<h1>Revenue analytics<br>and <em>data pipelines.</em></h1>
+<p class="lead">I’m Jyun-Yan Chen, an AI graduate student at Arizona State University. At Aotter, I built a live revenue dashboard for leadership and automated data checks for ad operations.</p>
 <div class="actions"><a href="#work" class="btn primary">See selected work →</a><a class="btn" href="https://github.com/yohoo217">GitHub ↗</a></div></div>
 <aside class="box"><small>Aotter · Technical Solutions Engineer</small>
-<h3>Data quality in ad operations</h3>
-<div class="metrics"><div><b>3+</b><span>Years in technical solutions</span></div><div><b>20+</b><span>Publisher partners supported</span></div><div><b>40%</b><span>Less manual QA for ad creation</span></div><div><b>7</b><span>Ad formats automated</span></div></div></aside></section>
+<h3>Reporting & workflow automation</h3>
+<div class="metrics"><div><b>50%</b><span>Less effort for frequent platform users</span></div><div><b>8 weeks</b><span>To launch the operations MVP</span></div><div><b>40%</b><span>Less manual QA for ad creation</span></div><div><b>7</b><span>Ad formats automated</span></div></div></aside></section>
 <section hidden id="about" class="split"><div class="copy"><div class="ey">About · Jyun-Yan Chen</div>
-<h2>From raw readings to <em>reliable decisions.</em></h2>
-<p>At Aotter, I built tools that checked ad inputs before batch submission. Catching invalid inputs early helped cut manual QA effort by 40%.</p>
-<p>In FleetOps and FabGuard, I work with event streams and simulated equipment readings. I test how the pipeline handles late events and how monitoring responds to a known fault.</p></div>
-<figure><div id="topics" role="group" aria-label="Explore my work"><button>Pipeline</button><button>Event ordering</button><button>Aotter</button></div><div id="example"></div>
-<div id="inputs" role="group" aria-label="Try different sensor inputs" hidden><button>New event</button><button>Duplicate</button><button>Late event</button></div><figcaption><span id="caption" aria-live="polite"></span></figcaption></figure></section>
-<section id="work" hidden><div class="ey">Selected work · Open a project for details</div><h2>Selected data projects.</h2>
+<h2>How I work with <em>operational data.</em></h2>
+<p>At Aotter, I used Vue and JavaScript to turn revenue data into live KPI views. I also built a Flask and MongoDB platform where operators could review ad inputs before submitting a batch.</p>
+<p>In my own projects, I use Python and SQLite to investigate equipment faults, and Go and Kafka to keep dashboards current when events arrive late.</p></div>
+<figure><div id="topics" role="group" aria-label="Explore my work"><button>Revenue</button><button>Event ordering</button><button>Validation</button></div><div id="example"></div>
+<div id="inputs" role="group" aria-label="Explore sample data" hidden><button>New event</button><button>Duplicate</button><button>Late event</button></div><figcaption><span id="caption" aria-live="polite"></span></figcaption></figure></section>
+<section id="work" hidden><div class="ey">Work · Open a project for details</div><h2>Analytics &amp; engineering.</h2>
 <div class="projects"></div></section>
 <section hidden id="case-study" class="split"><div><div class="ey" id="case-label"></div><h2 id="case-title" aria-live="polite"></h2>
 <div id="case-art"></div><div class="switch"><button aria-label="Previous case study">←</button><span id="count"></span><button aria-label="Next case study">→</button></div></div><dl class="box" id="story"></dl></section>
 <section hidden id="experience"><div class="ey">Experience & education</div><h2>Where I’ve worked and studied.</h2><div class="split"><div class="jobs"></div><div class="box copy" id="role" aria-live="polite"></div></div></section>
-<section hidden id="contact" class="split"><div><div class="ey">Tempe, Arizona · Summer 2027</div><h2>Let’s talk about <em>data systems.</em></h2><p class="lead">I’m looking for an internship in data engineering or analytics where I can build pipelines, validate data, and make operational metrics easier to use.</p><div class="actions"><a class="btn primary" href="mailto:jchen823@asu.edu">jchen823@asu.edu ↗</a><a class="btn" href="https://www.linkedin.com/in/jyun-yan-chen-3a746422b/">LinkedIn ↗</a><a class="btn" href="https://github.com/yohoo217">GitHub ↗</a></div></div></section>
+<section hidden id="contact" class="split"><div><div class="ey">Tempe, Arizona · Summer 2027</div><h2>Let’s talk about <em>data.</em></h2><p class="lead">I’m looking for a Summer 2027 internship in data analytics, business intelligence, or data engineering. I’m especially interested in revenue reporting, data quality, and streaming pipelines.</p><div class="actions"><a class="btn primary" href="mailto:jchen823@asu.edu">jchen823@asu.edu ↗</a><a class="btn" href="https://www.linkedin.com/in/jyun-yan-chen-3a746422b/">LinkedIn ↗</a><a class="btn" href="https://github.com/yohoo217">GitHub ↗</a></div></div></section>
 </main><footer><span>Jyun-Yan Chen · Data Engineering &amp; Analytics</span><a href="mailto:jchen823@asu.edu">jchen823@asu.edu</a></footer>
 <dialog aria-labelledby="detail-title"><form method="dialog"><button aria-label="Close project">×</button></form><div class="details"></div></dialog>
 <script>
@@ -174,7 +177,30 @@ function pipelineDiagram(labels,action){
  }).join('');
  return boxes+arrow(113,81,14)+arrow(232,81,14)+label(180,137,action,ice);
 }
+// Illustrative figures for the portfolio, independent of company records.
+const weeklyRevenue = [10000, 12400, 10800];
+function revenueView(index) {
+ const current = weeklyRevenue[index];
+ const prior = weeklyRevenue[index - 1];
+ const change = (current - prior) / prior * 100;
+ const delta = (change > 0 ? '+' : '') + Number(change.toFixed(1)) + '%';
+ const money = amount => '$' + amount.toLocaleString('en-US');
+ const bars = weeklyRevenue.map((amount, i) => {
+  const height = amount / 150;
+  const x = 32 + i * 59;
+  return rect(x, 119 - height, 34, height, i === index ? lime : '#53756b',dark,3)
+   + label(x + 17, 141, 'W' + (i + 1));
+ }).join('');
+ const description = 'Week ' + (index + 1) + ' revenue was ' + money(current) +
+  ', ' + delta + ' compared with ' + money(prior) + ' the previous week.';
+ const shapes = label(106,21,'Sample revenue',ice) + bars +
+  label(278,60,money(current),white,23) +
+  label(278,89,delta,change > 0 ? lime : coral,19) + label(278,113,'vs prior week');
+ return [description, shapes];
+}
 const diagrams={
+ revenue:revenueView(2),
+ report:['A spreadsheet selection updates the summary and charts',pipelineDiagram(['Filter','Summary','Charts'],'Google Apps Script')],
  pipeline:['Kafka events feed a Go service and update the dashboard',pipelineDiagram(['Kafka','Go state','Dashboard'],'Event stream')],
  ordering:['Example sequence check',pipelineDiagram(['Stored · 42','Event · 43','Latest · 43'],'Apply')],
  fleet:['Simulated trip from pickup to destination',route+rect(194,88,149,54)+label(268,110,'On trip',lime,17)+label(268,130,'Simulated fleet')],
@@ -192,7 +218,7 @@ function diagram(key,[desc,shapes]=diagrams[key]){
  return `<svg class="diagram" viewBox="0 0 360 160" role="img" aria-label="${desc}" fill="none" stroke-linejoin="round" stroke-linecap="round">${shapes}</svg>`;
 }
 const topics=[
-["pipeline","FleetOps consumes simulated vehicle events, builds the latest state for each vehicle, and streams snapshots to a dashboard."],
+["revenue","Illustrative data. Select a week to compare revenue with the previous week."],
 ["ordering","Try each example independently. The latest stored sequence starts at 42."],
 ["ads","At Aotter, I validated inputs across seven ad formats before the automation submitted a batch."]
 ];
@@ -208,28 +234,44 @@ function showReading(index){
  $('#example').innerHTML=diagram('ordering',[result,shapes]);
  $('#caption').textContent=result+' '+topics[1][1];
 }
-inputs.forEach((button,i)=>button.onclick=()=>showReading(i));
+function showWeek(index) {
+ const view = revenueView(index);
+ $('#example').innerHTML = diagram('revenue', view);
+ $('#caption').textContent = view[0] + ' ' + topics[0][1];
+ inputs.forEach((button,i)=>button.setAttribute('aria-pressed',String(i+1===index)));
+}
 const topicButtons=document.querySelectorAll('#topics button');
 topicButtons.forEach((button,i)=>button.onclick=()=>{
  const [key,caption]=topics[i];
  topicButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
- $('#example').innerHTML=diagram(key);
- $('#inputs').hidden=key!=='ordering';
- if(key==='ordering')showReading(0);
- else $('#caption').textContent=caption;
+ $('#inputs').hidden=key==='ads';
+ if(key==='ads'){
+  $('#example').innerHTML=diagram(key);
+  $('#caption').textContent=caption;
+  return;
+ }
+ const revenue = key==='revenue';
+ const options = revenue ? ['Week 2','Week 3'] : ['New event','Duplicate','Late event'];
+ inputs.forEach((input,j)=>{
+  input.hidden=j>=options.length;
+  input.textContent=options[j] || '';
+  input.onclick=()=>revenue ? showWeek(j+1) : showReading(j);
+ });
+ if(revenue) showWeek(2);
+ else showReading(0);
 });
 topicButtons[0].click();
-$('#home h3').insertAdjacentHTML('afterend',diagram('ads'));
+$('#home h3').insertAdjacentHTML('afterend',diagram('revenue'));
 $('#contact').insertAdjacentHTML('beforeend',diagram('pipeline'));
 const projects=[
-["Go · Kafka · React","FleetOps","Build a live fleet view from a simulated stream of vehicle events.","A Go service consumes events from a Kafka-compatible stream and keeps the latest state for each vehicle. Per-vehicle sequence numbers prevent duplicate or late events from overwriting newer state.","The dashboard receives snapshots through server-sent events. Go tests cover stale updates and trip completion. This demo uses simulated data and one API instance."],
-["Python · SQLite · FastAPI","FabGuard","Replay equipment telemetry and compare model scores with equipment limits.","Each simulated run sends baseline measurements and a known fault. SQLite stores reports by run ID, so I can compare what a scenario injected with what the system flagged.","I display Isolation Forest scores and threshold violations separately. The prototype was exercised on a Linux host, and QNX hardware testing is pending."],
+["Vue · JavaScript · Aotter","Revenue Dashboard","Give leadership a live view of ad revenue and key performance indicators.","I built a Vue dashboard that turned incoming revenue data into KPI views for Aotter’s leadership team. Executives could follow revenue as it changed.","The chart here uses sample values. In About, switch between weeks to see how the comparison changes when the prior week’s revenue is higher."],
 ["Flask · MongoDB · Playwright","Ad-Creation Automation","Validate creative inputs before batch submissions across seven ad formats.","I combined input checks, image uploads, and batch creation into one workflow. Operators could review inputs before Playwright submitted the batch.","The workflow reduced manual QA effort by 40%. I kept the review step visible so operators could resolve input problems before submission."],
-["Computer vision","Garment Recognition & Counting","Turn images into garment categories and item counts.","I worked on recognizing clothing categories and counting how many items were visible. The output pairs each category with a quantity.","The illustration shows an example of the output format. I use this project to show how image predictions can become structured records."]
+["Go · Kafka · React","FleetOps","Build a live fleet view from a simulated stream of vehicle events.","A Go service consumes events from a Kafka-compatible stream and keeps the latest state for each vehicle. Per-vehicle sequence numbers prevent duplicate or late events from overwriting newer state.","The dashboard receives snapshots through server-sent events. Go tests cover stale updates and trip completion. This demo uses simulated data and one API instance."],
+["Python · SQLite · FastAPI","FabGuard","Replay equipment telemetry and compare model scores with equipment limits.","Each simulated run sends baseline measurements and a known fault. SQLite stores reports by run ID, so I can compare what a scenario injected with what the system flagged.","I display Isolation Forest scores and threshold violations separately. The prototype was exercised on a Linux host, and QNX hardware testing is pending."]
 ];
 const modal=$('dialog');
 projects.forEach(([tech,title,summary,a,b],i)=>{
- const art=diagram(['pipeline','fault','ads','vision'][i]);
+ const art=diagram(['revenue','ads','pipeline','fault'][i]);
  const button=document.createElement('button');
  button.className='box';
  button.innerHTML=art+'<span><small>'+tech+'</small><strong>'+title+'</strong><span>'+summary+'</span></span>';
@@ -240,15 +282,15 @@ projects.forEach(([tech,title,summary,a,b],i)=>{
  $('.projects').append(button);
 });
 const cases=[
+["Google Sheets · Apps Script","One filter for a KPI report.",[["Reporting task","I wanted to compare KPI performance and inspect changes over time in the same spreadsheet."],["Implementation","I read spreadsheet ranges, populated summary tables, and added a validated dropdown for selecting a view."],["On selection","An Apps Script trigger rebuilds the charts for the selected data, replacing the previous charts."]]],
 ["FleetOps · Streaming","When events arrive out of order.",[["Problem","A delayed update could make a vehicle appear available after its trip has started."],["My approach","I compare incoming sequence numbers with the latest sequence for each vehicle before updating the view."],["Verification","Go tests cover stale updates and trip completion using simulated events."]]],
-["Aotter · Data validation","Catching errors before a batch runs.",[["Problem","Operators repeated checks and uploads across seven ad formats. Bad inputs created rework."],["My approach","I put input validation and operator review before Playwright submitted the batch."],["Outcome","The workflow reduced manual QA effort by 40%."]]],
 ["FabGuard · Telemetry","Can the monitor catch a known fault?",[["Setup","I replayed baseline readings followed by a known fault, then saved a report by run ID."],["What I observed","An Isolation Forest score can miss a single extreme reading."],["Design decision","I display model scores and equipment limits separately so operators can see why a reading was flagged."]]]
 ];
 let index=0;
 function showCase(i){
  index=(i+cases.length)%cases.length;
  const [label,title,rows]=cases[index];
- $('#case-art').innerHTML=diagram(['pipeline','ads','fault'][index]);
+ $('#case-art').innerHTML=diagram(['report','pipeline','fault'][index]);
  $('#case-label').textContent=label;$('#case-title').textContent=title;
  $('#count').textContent=(index+1)+' of '+cases.length;
  $('#story').innerHTML=rows.map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('');
@@ -258,7 +300,7 @@ showCase(0);
 const jobs=[
 ['2026 – Present','Arizona State University','M.S. in Artificial Intelligence','My coursework covers operating systems, neural networks, and AI engineering.','In my independent projects, I apply those ideas to event ordering in FleetOps and anomaly detection in FabGuard.'],
 ['2026','Semiconductor Talent Programme','Netherlands–U.S. Semiconductor Talent Programme','Our team investigated in-memory computing for efficient AI. I was responsible for the feasibility and next steps section of our presentation.','I examined the trade-offs between memory capacity, reliability, and integration with CMOS manufacturing.'],
-['2023 – 2026','Aotter Inc.','Technical Solutions Engineer','I delivered an internal operations platform MVP in eight weeks, cutting effort for frequent users by 50%. I also automated seven ad formats, reducing manual QA effort by 40%.','I helped more than 20 publisher partners diagnose SDK integration problems across web, iOS, and Android.'],
+['2023 – 2026','Aotter Inc.','Technical Solutions Engineer','I built live revenue KPI views for leadership and launched a Flask and MongoDB operations platform in eight weeks. Frequent users spent 50% less effort on their workflows.','I automated QA across seven ad formats, reducing manual effort by 40%, and supported SDK integrations for 20+ publishers.'],
 ['2021 – 2022','Gymboree Education','Bilingual STEM Curriculum Designer & Instructor','I designed and taught more than ten bilingual STEM classes each week.','I used programmable cars to help children connect a sequence of instructions to physical movement and practice debugging.'],
 ['Jan 2019 – Mar 2020','Lihan Education Management Co., Ltd.','Bilingual STEM Teacher · Shanghai','I taught robotics and coding in Mandarin and English, helping students turn instructions into working programs.','Teaching these concepts to different learners strengthened how I explain technical ideas and guide hands-on problem solving.']
 ];
@@ -267,7 +309,7 @@ jobs.forEach(([dates,place,title,a,b],i)=>{
  btn.innerHTML='<span>'+dates+'</span>'+place;
  btn.onclick=()=>{
  document.querySelectorAll('.jobs button').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));
- $('#role').innerHTML='<small>'+dates+'</small><h3>'+title+'</h3>'+diagram(['ai','memory','ads','track','code'][i])+'<p>'+a+'</p><p>'+b+'</p>';
+ $('#role').innerHTML='<small>'+dates+'</small><h3>'+title+'</h3>'+diagram(['ai','memory','revenue','track','code'][i])+'<p>'+a+'</p><p>'+b+'</p>';
  };
  $('.jobs').append(btn);
 });
