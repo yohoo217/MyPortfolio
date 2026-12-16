@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jyun-Yan Chen · Data engineering &amp; analytics</title>
+<meta name="description" content="Jyun-Yan Chen’s software engineering portfolio. Data engineering and analytics portfolio. Event streaming, equipment telemetry, data validation, and computer vision.">
+<style>
+:root{--ink:#101311;--paper:#f4f1e9;--muted:#aeb8ad;--lime:#c7f36b;--line:#39443b;--coral:#e88476;--purple:#7567cf}*{box-sizing:border-box}html{background:var(--ink)}@media(min-width:1200px){html{font-size:18px}}@media(min-width:1800px){html{font-size:20px}}@media(min-width:1200px) and (max-width:1500px){.panel h2{font-size:clamp(3rem,5.5vw,5.5rem);letter-spacing:-.055em}}body{margin:0;background:radial-gradient(circle at 78% 16%,#2b3a30,#101311 46%);color:var(--paper);font:1rem/1.5 Inter,system-ui,sans-serif;overflow:auto}body:before{content:"BUILD / TEST / LEARN";position:fixed;inset:15vh -8vw auto;z-index:0;color:#263228;font-size:17vw;font-weight:950;letter-spacing:-.055em;white-space:nowrap;pointer-events:none;opacity:.62}body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.16;background-image:linear-gradient(#849486 1px,transparent 1px),linear-gradient(90deg,#849486 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(to bottom,black,transparent 90%)}a{color:inherit}.head{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;border-bottom:1px solid var(--line);position:relative;z-index:4;background:#101311d9;backdrop-filter:blur(12px)}.mark{font-size:1.25rem;font-weight:950;text-decoration:none}.nav{display:flex;gap:3px;align-items:center}.nav a{background:none;border:0;color:var(--muted);padding:9px 12px;border-radius:999px;font:inherit;cursor:pointer;transition:.25s}.nav a.active,.nav a:hover{color:var(--ink);background:var(--lime)}.email{border:1px solid var(--line);padding:9px 16px;border-radius:999px;text-decoration:none;margin-left:12px}
+body{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto}
+header,main,footer{position:relative;z-index:1}
+.head{height:clamp(60px,9vh,84px)}a{text-decoration:none}button{color:inherit;background:none;font:inherit;cursor:pointer;border:none}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+main{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;width:min(90%,1460px);margin:auto;padding:2.5vh 0}
+[hidden]{display:none!important}
+section{animation:enter .32s ease}
+@keyframes enter{from{opacity:0;transform:translateX(12px)}}
+.split{display:grid;grid-template-columns:1.45fr 1fr;gap:5vw;align-items:center}
+.ey,small,dt{font-size:clamp(.78rem,1vw,.91rem);font-weight:750;text-transform:uppercase;letter-spacing:.1em;color:var(--lime)}
+h1,h2,h3,p,dl,dd,figure{margin:0}
+h1,h2{line-height:1.06;letter-spacing:-.035em;margin:2vh 0 2.6vh;text-wrap:balance}
+h1{font-size:min(5.08vw,10.6vh,5.25rem)}
+h2{font-size:min(5vw,9vh,5rem)}
+h3{font-size:clamp(1.18rem,1.8vw,1.65rem);line-height:1.22;letter-spacing:-.02em;margin:9px 0}
+em{font-style:normal;color:var(--lime)}
+p,dd{color:#c3cec4;line-height:1.52;max-width:62ch}
+.lead{font-size:clamp(1rem,1.4vw,1.24rem);max-width:54ch}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:3vh}
+.btn,.switch button{display:inline-block;padding:10px 18px;border-radius:60px;border:1px solid #536457;font-weight:650}
+.primary,.btn:hover,.switch button:hover,.jobs button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+.box,dialog{background:#171c18f5;color:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,2.3vw,40px)}
+.metrics,.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.metrics{border-top:1px solid var(--line);margin-top:3vh;padding-top:2.3vh;gap:3vh 1vw}
+.metrics b{display:block;color:var(--lime);font-size:min(4vw,8vh);line-height:1.2;letter-spacing:-.035em}
+.metrics span,footer,figcaption{color:var(--muted);font-size:.89rem}
+.projects button{text-align:left;padding:clamp(16px,2.7vh,32px);transition:.2s}
+.projects button:hover{background:#263228;border-color:var(--lime);transform:translateY(-3px)}
+.projects strong{display:block;font-size:clamp(1.23rem,1.85vw,1.8rem);margin:5px 0 8px}
+.projects strong:after{content:' ↗';color:var(--lime)}
+.projects span{display:block;color:#c3cec4}
+dialog{width:min(620px,93vw);max-height:90dvh}
+dialog::backdrop{background:#080b09cc;backdrop-filter:blur(6px)}
+dialog button{float:right;font-size:1.6rem;line-height:1}
+dialog p+p,.copy p+p{margin-top:1em}
+figure{background:white;border-radius:18px;overflow:hidden}
+figure img{width:100%;height:min(43vh,360px);object-fit:contain;display:block}
+figcaption{background:#1e2620;padding:14px 20px}
+.switch{display:flex;gap:12px;align-items:center;margin-top:3vh}
+.switch button{font-size:1.25rem;padding:5px 16px}
+dd+dt{margin-top:2.6vh}
+.jobs{display:grid;gap:8px}
+.jobs button{text-align:left;padding:1.6vh 18px;border-radius:12px;border:1px solid var(--line);background:#171c18}
+.jobs span{display:block;font-size:.86rem;opacity:.83}
+#experience .split{grid-template-columns:1fr 1.5fr}
+footer{display:flex;justify-content:space-between;padding:12px 4vw;border-top:1px solid var(--line)}
+footer a:hover,.email:hover{color:var(--lime)}
+@media(max-height:740px){html{font-size:16px}.box{padding:18px}.projects{gap:10px}}
+@media(max-width:900px){
+.head{flex-wrap:wrap;height:auto;gap:10px;padding:12px 5vw}.nav{order:3;flex-wrap:wrap}.nav a{padding:6px 8px;font-size:.9rem}.email{padding:4px 10px}
+.split,#experience .split{grid-template-columns:1fr;gap:24px}main{padding:26px 0}
+h1,h2{font-size:clamp(2rem,8.6vw,4rem)}.metrics b{font-size:2.2rem}
+footer{flex-wrap:wrap;gap:6px}.jobs{grid-template-columns:1fr 1fr}.jobs button{padding:10px}
+}
+@media(max-width:620px){.projects{grid-template-columns:1fr}.ey,small{letter-spacing:.06em}}
+@media(prefers-reduced-motion:reduce){section{animation:none}.projects button{transition:none}}
+.diagram{display:block;width:100%;background-color:#102019;background-image:linear-gradient(#92d9ea0a 1px,transparent 1px),linear-gradient(90deg,#92d9ea0a 1px,transparent 1px);background-size:20px 20px;border:1px solid #395448;border-radius:12px;font:600 14px ui-monospace,monospace}
+#home .diagram,#role .diagram{height:clamp(118px,19vh,210px);margin:1rem 0}
+#about{grid-template-columns:1fr 1fr;gap:4vw}
+#about h2{font-size:min(4.5vw,8vh,4.5rem)}
+#about figure{background:#171c18;border:1px solid var(--line)}
+#about .diagram{border:0;border-radius:0;height:clamp(162px,29vh,320px)}
+#about figcaption{display:flex;align-items:center;gap:14px;color:#dbe4da;font-size:1rem;min-height:7.5em}
+#about img{border-radius:8px;width:26%;height:96px;background:white}
+#topics{display:flex;gap:6px;padding:12px}
+#topics button{flex:1;border-radius:9px;padding:9px 2px;font-weight:650;color:#c3cec4}
+#topics button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+.projects button{display:grid;grid-template-columns:34% 1fr;align-items:center;gap:1.2vw;padding:clamp(12px,1.4vw,24px)}
+.projects .diagram{height:100%;min-height:120px}
+.projects small{letter-spacing:.04em}
+.projects strong{line-height:1.2}
+.details .diagram{margin:16px 0}
+#case-study .diagram{max-width:550px;max-height:29vh}
+#case-study{grid-template-columns:1fr 1.15fr}
+#contact{grid-template-columns:1.25fr 1fr}
+#contact h2{font-size:min(4.75vw,9vh)}
+#experience h2{font-size:min(4.4vw,7.2vh)}
+.jobs button{padding:1.15vh 16px}
+@media(min-width:901px) and (max-height:800px){
+ main{padding:1vh 0}#role{padding:16px}#role .diagram,#home .diagram{height:116px;margin:8px 0}
+ #experience h2,#work h2{margin:1vh 0 2vh;font-size:6.6vh}
+ .projects button{padding:12px}.projects span{line-height:1.35}
+}
+@media(max-width:900px){
+ #about,#case-study,#contact{grid-template-columns:1fr}
+ #contact h2,#about h2,#experience h2{font-size:clamp(2rem,7vw,3.5rem)}
+ .projects button{display:block}.projects .diagram{height:145px;margin-bottom:12px}
+ #about .diagram{height:auto}#about figcaption{padding:12px}
+ #topics{padding:8px}#topics button{font-size:.92rem}
+}
+.projects .diagram text{font-size:20px;letter-spacing:-.04em}
+.projects .diagram[aria-label^="Simulated"] text:last-child{font-size:16px}
+.projects .diagram[aria-label^="Pinch"] text{font-size:18px}
+#inputs{display:flex;gap:6px;padding:8px 12px}
+#inputs button{flex:1;padding:6px 0;border:1px solid #567266;border-radius:8px;font-size:.92rem}
+#inputs button[aria-pressed=true]{background:#92d9ea;color:#101311;font-weight:700}
+#about #inputs:not([hidden]) + figcaption{min-height:0}
+</style></head>
+<body>
+<header class="head"><a class="mark" href="#home">JY</a>
+<nav class="nav" aria-label="Portfolio"><a href="#home">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#case-study">Case study</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+<a class="email" href="mailto:jchen823@asu.edu">Email me ↗</a></header>
+<main>
+<section id="home" class="split">
+<div><div class="ey">Data engineering &amp; analytics · Summer 2027</div>
+<h1>Building data<br>pipelines people<br><em>can rely on.</em></h1>
+<p class="lead">I’m Jyun-Yan Chen, an AI graduate student at Arizona State University. I build pipelines that turn event streams, sensor readings, and operational records into data teams can use.</p>
+<div class="actions"><a href="#work" class="btn primary">See selected work →</a><a class="btn" href="https://github.com/yohoo217">GitHub ↗</a></div></div>
+<aside class="box"><small>Aotter · Technical Solutions Engineer</small>
+<h3>Data quality in ad operations</h3>
+<div class="metrics"><div><b>3+</b><span>Years in technical solutions</span></div><div><b>20+</b><span>Publisher partners supported</span></div><div><b>40%</b><span>Less manual QA for ad creation</span></div><div><b>7</b><span>Ad formats automated</span></div></div></aside></section>
+<section hidden id="about" class="split"><div class="copy"><div class="ey">About · Jyun-Yan Chen</div>
+<h2>From raw readings to <em>reliable decisions.</em></h2>
+<p>At Aotter, I built tools that checked ad inputs before batch submission. Catching invalid inputs early helped cut manual QA effort by 40%.</p>
+<p>In FleetOps and FabGuard, I work with event streams and simulated equipment readings. I test how the pipeline handles late events and how monitoring responds to a known fault.</p></div>
+<figure><div id="topics" role="group" aria-label="Explore my work"><button>Pipeline</button><button>Event ordering</button><button>Aotter</button></div><div id="example"></div>
+<div id="inputs" role="group" aria-label="Try different sensor inputs" hidden><button>New event</button><button>Duplicate</button><button>Late event</button></div><figcaption><span id="caption" aria-live="polite"></span></figcaption></figure></section>
+<section id="work" hidden><div class="ey">Selected work · Open a project for details</div><h2>Selected data projects.</h2>
+<div class="projects"></div></section>
+<section hidden id="case-study" class="split"><div><div class="ey" id="case-label"></div><h2 id="case-title" aria-live="polite"></h2>
+<div id="case-art"></div><div class="switch"><button aria-label="Previous case study">←</button><span id="count"></span><button aria-label="Next case study">→</button></div></div><dl class="box" id="story"></dl></section>
+<section hidden id="experience"><div class="ey">Experience & education</div><h2>Where I’ve worked and studied.</h2><div class="split"><div class="jobs"></div><div class="box copy" id="role" aria-live="polite"></div></div></section>
+<section hidden id="contact" class="split"><div><div class="ey">Tempe, Arizona · Summer 2027</div><h2>Let’s talk about <em>data systems.</em></h2><p class="lead">I’m looking for an internship in data engineering or analytics where I can build pipelines, validate data, and make operational metrics easier to use.</p><div class="actions"><a class="btn primary" href="mailto:jchen823@asu.edu">jchen823@asu.edu ↗</a><a class="btn" href="https://www.linkedin.com/in/jyun-yan-chen-3a746422b/">LinkedIn ↗</a><a class="btn" href="https://github.com/yohoo217">GitHub ↗</a></div></div></section>
+</main><footer><span>Jyun-Yan Chen · Data Engineering &amp; Analytics</span><a href="mailto:jchen823@asu.edu">jchen823@asu.edu</a></footer>
+<dialog aria-labelledby="detail-title"><form method="dialog"><button aria-label="Close project">×</button></form><div class="details"></div></dialog>
+<script>
+const $=s=>document.querySelector(s);
+// Vector diagrams use a shared 360 × 160 canvas.
+const lime='#c7f36b', ice='#92d9ea', coral='#ff9785', white='#f4f1e9', dark='#12201b';
+const path=(d,c=white,w=2,extra='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" ${extra}/>`;
+const rect=(x,y,w,h,fill=dark,c='#567266',r=6)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${c}"/>`;
+const dot=(x,y,r,c=lime)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const label=(x,y,t,c=white,size=14)=>`<text x="${x}" y="${y}" fill="${c}" font-size="${size}" text-anchor="middle">${t}</text>`;
+const series=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const arrow=(x,y,w=32)=>path(`M${x} ${y}h${w}m-6 -6 6 6-6 6`,lime);
+const car=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})">${rect(-20,-12,40,24,lime,white,8)+rect(-12,-9,22,18,dark,dark,4)+path('M4 -8V8',ice,3)+path('M16 -7v3m0 8v3',white,3)}</g>`;
+const roads=path('M-8 31H370M-8 112H370M53 -5V170M164 -5V170M292 -5V170M-8 148L213 -6M222 168L369 62','#2f483d',12);
+const route=roads+path('M53 112H151Q164 112 164 99V44Q164 31 177 31H292',lime,4)+dot(53,112,8)+dot(53,112,4,dark)+dot(292,31,12,ice)+dot(292,31,6,dark)+car(164,76,-90);
+const track=path('M-8 122H82C153 122 105 36 180 36S213 122 284 122H370','#456357',26)+path('M-8 122H82C153 122 105 36 180 36S213 122 284 122H370',lime,3)+car(180,36,0)+path('M208 22V50',ice,3)+dot(208,36,5)+label(53,90,'Start')+label(304,90,'Finish')+path('M301 107V136M308 107V136',white,3,'stroke-dasharray="4 5"');
+// Three illustrative snapshots of a control loop. The last two share a line position.
+function controlScene(state){
+ const blocked=state===2, x=state===0?290:271;
+ const action=['Forward','Steer left','Stop'][state];
+ const rule=(y,str,active)=>label(108,y,str,active?lime:'#b2c3b9',14);
+ return rect(8,9,200,142)+label(108,31,'Each loop',ice,15)
+  +label(108,54,'Read line + front')
+  +path('M22 65H194','#456357',1)
+  +rule(86,'Blocked? Stop',blocked)
+  +rule(110,'Line left? Steer left',state===1)
+  +rule(134,'Centered? Forward',state===0)
+  +rect(225,10,128,106,'#b9c9bf','#b9c9bf')
+  +path('M'+x+' 11V115',dark,12)
+  +car(290,92,-90)
+  +rect(261,59,58,12,dark,dark,3)
+  +series(3,i=>dot(271+19*i,65,4,271+19*i===x?lime:'#73867e'))
+  +path('M280 54L267 33M300 54L313 33',blocked?'#a32c20':'#246663',2,'stroke-dasharray="4 4"')
+  +(blocked?rect(254,18,72,15,coral,dark,2):'')
+  +label(289,141,action,blocked?coral:lime,17);
+}
+const code=controlScene(1);
+const ad=(x,y,w,h,c)=>rect(x,y,w,h,dark,c,4)+rect(x+5,y+5,w-10,h-20,c,c,2)+dot(x+w*.68,y+14,4,dark)+path(`M${x+7} ${y+h-18}l${w*.23} -10 8 6 5 -3`,dark,3)+path(`M${x+6} ${y+h-8}h${w*.52}`,white);
+const batch=rect(15,27,76,83)+series(3,i=>path(`M25 ${47+21*i}l4 4 7 -9`,lime,3)+path(`M45 ${47+21*i}h32`,white,3))+arrow(99,69,24)+rect(132,40,77,58,'#2a4234',lime)+label(170,75,'Run',lime,18)+arrow(218,69,24)+ad(252,21,53,84,ice)+ad(277,42,66,67,lime)+label(53,137,'Review')+label(170,137,'Playwright')+label(295,137,'7 formats');
+const chip=(x,y,c)=>rect(x,y,82,74,dark,c)+series(5,i=>path(`M${x+13+14*i} ${y-7}v7m0 74v7`,c,3))+series(4,i=>series(4,j=>rect(x+11+i*16,y+9+j*15,11,10,(i+j)%3?dark:c,c,1)));
+function pipelineDiagram(labels,action){
+ const boxes=labels.map((name,i)=>{
+  const x=9+i*119;
+  return rect(x,54,103,55,dark,i===2?lime:ice)+label(x+51.5,86,name,i===2?lime:white);
+ }).join('');
+ return boxes+arrow(113,81,14)+arrow(232,81,14)+label(180,137,action,ice);
+}
+const diagrams={
+ pipeline:['Kafka events feed a Go service and update the dashboard',pipelineDiagram(['Kafka','Go state','Dashboard'],'Event stream')],
+ ordering:['Example sequence check',pipelineDiagram(['Stored · 42','Event · 43','Latest · 43'],'Apply')],
+ fleet:['Simulated trip from pickup to destination',route+rect(194,88,149,54)+label(268,110,'On trip',lime,17)+label(268,130,'Simulated fleet')],
+ fault:['Two baseline readings followed by a fault above the limit',path('M22 18V127H338','#678376')+path('M23 61H338',coral,2,'stroke-dasharray="6 6"')+label(66,51,'Limit',coral)+path('M57 102L150 98 274 25',ice,3)+dot(57,102,6)+dot(150,98,6)+dot(274,25,8,coral)+label(103,149,'Baseline')+label(310,31,'Fault',coral)],
+ ads:['Operator review, Playwright run and ad formats',batch],
+ iot:['Pinch sends an MQTT message to switch on an LED',path('M44 106L22 83Q14 73 25 70L47 80 35 44Q29 26 43 29L67 67 70 52Q75 46 81 53L87 73Q94 61 100 70L105 91 92 109Z',white,3)+dot(26,53,6,lime)+arrow(115,72,35)+rect(160,47,66,50)+label(193,78,'MQTT',ice,17)+arrow(236,72)+dot(309,64,32,'#c7f36b22')+dot(309,64,19,lime)+path('M300 85v16m18 -16v16M295 85h28',white,3)+label(66,138,'Pinch')+label(193,138,'Message')+label(309,138,'LED on')],
+ track:['A programmable car senses the line along a curved track',track],
+ code:['Example control loop with a clear path and the line to the left',code],
+ memory:['Moving data between a processor and memory versus computing inside memory',chip(14,33,ice)+arrow(104,70,23)+rect(136,47,50,46)+label(161,76,'CPU')+path('M211 20V138','#567266')+chip(247,33,lime)+rect(260,55,56,30,lime,lime)+label(288,76,'x + y',dark,16)+label(99,142,'Data transfer')+label(288,142,'In memory')],
+ vision:['Detection boxes around two shirts and one pair of pants',series(3,i=>`<g transform="translate(${21+108*i} 19)">${rect(0,0,98,99,dark,i===2?coral:ice,2)+path(i===2?'M25 13H73L80 86H57L49 43 41 86H18Z':'M34 15Q49 34 64 15L89 34 75 49 68 44V84H30V44L23 49 9 34Z',i===2?coral:ice,2,'fill="#314b40"')}</g>`)+label(121,143,'Shirts × 2',ice)+label(286,143,'Pants × 1',coral)],
+ ai:['Neural network with input, hidden and output layers',series(3,i=>series(4,j=>path(`M62 ${44+i*34}L180 ${27+j*34} 298 ${58+i%2*40}`,'#608677',1.5)))+series(3,i=>dot(62,44+i*34,8,ice))+series(4,i=>dot(180,27+i*34,8))+series(2,i=>dot(298,58+i*40,8,coral))+label(62,151,'Input')+label(180,151,'Hidden')+label(298,151,'Output')],
+ contact:['A route to Tempe, Arizona',route+rect(189,89,152,40)+label(265,115,'Tempe, AZ',lime,18)]
+};
+function diagram(key,[desc,shapes]=diagrams[key]){
+ return `<svg class="diagram" viewBox="0 0 360 160" role="img" aria-label="${desc}" fill="none" stroke-linejoin="round" stroke-linecap="round">${shapes}</svg>`;
+}
+const topics=[
+["pipeline","FleetOps consumes simulated vehicle events, builds the latest state for each vehicle, and streams snapshots to a dashboard."],
+["ordering","Try each example independently. The latest stored sequence starts at 42."],
+["ads","At Aotter, I validated inputs across seven ad formats before the automation submitted a batch."]
+];
+const inputs=document.querySelectorAll('#inputs button');
+function showReading(index){
+ inputs.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+ const latest=42;
+ const incoming=[43,42,41][index];
+ const applied=incoming>latest;
+ const next=applied?incoming:latest;
+ const result=applied?'Apply event '+incoming+'.':(incoming===latest?'Ignore duplicate event ':'Ignore late event ')+incoming+'.';
+ const shapes=pipelineDiagram(['Stored · '+latest,'Event · '+incoming,'Latest · '+next],applied?'Apply':'Ignore');
+ $('#example').innerHTML=diagram('ordering',[result,shapes]);
+ $('#caption').textContent=result+' '+topics[1][1];
+}
+inputs.forEach((button,i)=>button.onclick=()=>showReading(i));
+const topicButtons=document.querySelectorAll('#topics button');
+topicButtons.forEach((button,i)=>button.onclick=()=>{
+ const [key,caption]=topics[i];
+ topicButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ $('#example').innerHTML=diagram(key);
+ $('#inputs').hidden=key!=='ordering';
+ if(key==='ordering')showReading(0);
+ else $('#caption').textContent=caption;
+});
+topicButtons[0].click();
+$('#home h3').insertAdjacentHTML('afterend',diagram('ads'));
+$('#contact').insertAdjacentHTML('beforeend',diagram('pipeline'));
+const projects=[
+["Go · Kafka · React","FleetOps","Build a live fleet view from a simulated stream of vehicle events.","A Go service consumes events from a Kafka-compatible stream and keeps the latest state for each vehicle. Per-vehicle sequence numbers prevent duplicate or late events from overwriting newer state.","The dashboard receives snapshots through server-sent events. Go tests cover stale updates and trip completion. This demo uses simulated data and one API instance."],
+["Python · SQLite · FastAPI","FabGuard","Replay equipment telemetry and compare model scores with equipment limits.","Each simulated run sends baseline measurements and a known fault. SQLite stores reports by run ID, so I can compare what a scenario injected with what the system flagged.","I display Isolation Forest scores and threshold violations separately. The prototype was exercised on a Linux host, and QNX hardware testing is pending."],
+["Flask · MongoDB · Playwright","Ad-Creation Automation","Validate creative inputs before batch submissions across seven ad formats.","I combined input checks, image uploads, and batch creation into one workflow. Operators could review inputs before Playwright submitted the batch.","The workflow reduced manual QA effort by 40%. I kept the review step visible so operators could resolve input problems before submission."],
+["Computer vision","Garment Recognition & Counting","Turn images into garment categories and item counts.","I worked on recognizing clothing categories and counting how many items were visible. The output pairs each category with a quantity.","The illustration shows an example of the output format. I use this project to show how image predictions can become structured records."]
+];
+const modal=$('dialog');
+projects.forEach(([tech,title,summary,a,b],i)=>{
+ const art=diagram(['pipeline','fault','ads','vision'][i]);
+ const button=document.createElement('button');
+ button.className='box';
+ button.innerHTML=art+'<span><small>'+tech+'</small><strong>'+title+'</strong><span>'+summary+'</span></span>';
+ button.onclick=()=>{
+ $('.details').innerHTML='<small>'+tech+'</small><h3 id="detail-title">'+title+'</h3>'+art+'<p>'+a+'</p><p>'+b+'</p>';
+ modal.showModal();modal.scrollTop=0;
+ };
+ $('.projects').append(button);
+});
+const cases=[
+["FleetOps · Streaming","When events arrive out of order.",[["Problem","A delayed update could make a vehicle appear available after its trip has started."],["My approach","I compare incoming sequence numbers with the latest sequence for each vehicle before updating the view."],["Verification","Go tests cover stale updates and trip completion using simulated events."]]],
+["Aotter · Data validation","Catching errors before a batch runs.",[["Problem","Operators repeated checks and uploads across seven ad formats. Bad inputs created rework."],["My approach","I put input validation and operator review before Playwright submitted the batch."],["Outcome","The workflow reduced manual QA effort by 40%."]]],
+["FabGuard · Telemetry","Can the monitor catch a known fault?",[["Setup","I replayed baseline readings followed by a known fault, then saved a report by run ID."],["What I observed","An Isolation Forest score can miss a single extreme reading."],["Design decision","I display model scores and equipment limits separately so operators can see why a reading was flagged."]]]
+];
+let index=0;
+function showCase(i){
+ index=(i+cases.length)%cases.length;
+ const [label,title,rows]=cases[index];
+ $('#case-art').innerHTML=diagram(['pipeline','ads','fault'][index]);
+ $('#case-label').textContent=label;$('#case-title').textContent=title;
+ $('#count').textContent=(index+1)+' of '+cases.length;
+ $('#story').innerHTML=rows.map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('');
+}
+document.querySelectorAll('.switch button').forEach((b,i)=>b.onclick=()=>showCase(index+(i?1:-1)));
+showCase(0);
+const jobs=[
+['2026 – Present','Arizona State University','M.S. in Artificial Intelligence','My coursework covers operating systems, neural networks, and AI engineering.','In my independent projects, I apply those ideas to event ordering in FleetOps and anomaly detection in FabGuard.'],
+['2026','Semiconductor Talent Programme','Netherlands–U.S. Semiconductor Talent Programme','Our team investigated in-memory computing for efficient AI. I was responsible for the feasibility and next steps section of our presentation.','I examined the trade-offs between memory capacity, reliability, and integration with CMOS manufacturing.'],
+['2023 – 2026','Aotter Inc.','Technical Solutions Engineer','I delivered an internal operations platform MVP in eight weeks, cutting effort for frequent users by 50%. I also automated seven ad formats, reducing manual QA effort by 40%.','I helped more than 20 publisher partners diagnose SDK integration problems across web, iOS, and Android.'],
+['2021 – 2022','Gymboree Education','Bilingual STEM Curriculum Designer & Instructor','I designed and taught more than ten bilingual STEM classes each week.','I used programmable cars to help children connect a sequence of instructions to physical movement and practice debugging.'],
+['Jan 2019 – Mar 2020','Lihan Education Management Co., Ltd.','Bilingual STEM Teacher · Shanghai','I taught robotics and coding in Mandarin and English, helping students turn instructions into working programs.','Teaching these concepts to different learners strengthened how I explain technical ideas and guide hands-on problem solving.']
+];
+jobs.forEach(([dates,place,title,a,b],i)=>{
+ const btn=document.createElement('button');
+ btn.innerHTML='<span>'+dates+'</span>'+place;
+ btn.onclick=()=>{
+ document.querySelectorAll('.jobs button').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));
+ $('#role').innerHTML='<small>'+dates+'</small><h3>'+title+'</h3>'+diagram(['ai','memory','ads','track','code'][i])+'<p>'+a+'</p><p>'+b+'</p>';
+ };
+ $('.jobs').append(btn);
+});
+$('.jobs button:nth-child(3)').click();
+function render(){
+ const sections=[...document.querySelectorAll('main section')];
+ const active=sections.find(s=>'#'+s.id===location.hash)||sections[0];
+ if(modal.open)modal.close();
+ sections.forEach(s=>s.hidden=s!==active);
+ document.querySelectorAll('.nav a').forEach(a=>{
+ const current=a.hash==='#'+active.id;
+ a.classList.toggle('active',current);
+ if(current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ });
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',render);
+window.addEventListener('load',render);
+render();
+</script></body></html>
